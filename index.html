@@ -55,6 +55,7 @@ svg text{font-family:inherit}
 .btn.icon{min-width:44px; padding:0}
 .btn .dot{width:7px; height:7px; background:var(--good)}
 .btn.sync-error{color:var(--warn); border-color:rgba(251,179,21,.5)}
+.btn.data-stale{color:var(--warn); border-color:rgba(251,179,21,.5)}
 .text-btn{min-height:32px; padding:0 6px; border-color:transparent; background:transparent; color:var(--secondary); font-weight:500}
 .text-btn:hover{background:transparent; color:var(--ink); text-decoration:underline}
 .text-btn:disabled{opacity:1; color:var(--secondary); cursor:not-allowed}
@@ -269,6 +270,7 @@ input::placeholder, textarea::placeholder{color:#6f6f6f}
 #connectDialog .cmd{flex-wrap:nowrap; margin:10px 0 14px}
 #connectDialog .cmd code{min-width:0; font-size:12px}
 #connectDialog .cmd .btn{flex:0 0 auto}
+#connectDialog .cmd-note{font-size:12px; margin:-8px 0 12px}
 #connectConnected .dialog-actions .btn{flex:1 1 auto}
 .warn-list{display:flex; flex-direction:column; gap:4px; margin:6px 0 0; font-size:13px; color:var(--warn)}
 fieldset.match{border:1px solid var(--border); border-radius:10px; padding:12px 12px 4px; margin:4px 0 12px}
@@ -642,7 +644,7 @@ body.compact #kpiSessHint{display:none}
   </div>
 
   <form id="panelQuick" role="tabpanel" aria-labelledby="tabQuick" novalidate>
-    <p class="sub" id="qSyncNote" hidden>Log only usage outside Claude Code on this Mac. The rest syncs by itself.</p>
+    <p class="sub" id="qSyncNote" hidden>Log only usage outside Claude Code on the connected computer. The rest syncs by itself.</p>
     <input type="hidden" id="editId" value="">
     <label class="field"><span>Label (optional)</span>
       <input id="qLabel" type="text" maxlength="80" autocomplete="off">
@@ -763,8 +765,9 @@ body.compact #kpiSessHint{display:none}
     <h2 id="connectTitle">Connect</h2>
     <button type="button" class="btn small" id="connectClose" aria-label="Close dialog">Close</button>
   </div>
-  <p class="sub">Run the connector on your Mac to get this ID. Anyone with the ID can read your usage numbers.</p>
+  <p class="sub"><a href="https://github.com/KartBala07/claude-token-dashboard#2-connect-claude-code" target="_blank" rel="noopener noreferrer">Download the project from GitHub</a> and run the connector on the computer where you use Claude Code. It prints an ID. Anyone with the ID can read your usage numbers.</p>
   <div class="cmd"><code>python3 connector/sync.py install</code><button type="button" class="btn small" id="copyConnectorCmd">Copy</button></div>
+  <p class="sub cmd-note">On Windows, use py instead of python3.</p>
   <form id="connectForm" novalidate>
     <label class="field"><span>Gist ID or link</span>
       <input id="connectInput" type="text" autocomplete="off" spellcheck="false" placeholder="Gist ID or link">
@@ -890,18 +893,22 @@ body.compact #kpiSessHint{display:none}
     var d = new Date(ms);
     return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, d.getHours(), d.getMinutes(), d.getSeconds(), d.getMilliseconds()).getTime();
   }
+  var MAX_TIME_MS = 8640000000000000;
+  function validTimeMs(t) {
+    return typeof t === 'number' && isFinite(t) && Math.abs(t) <= MAX_TIME_MS;
+  }
   function parseTimeValue(v) {
     if (v === null || v === undefined) return null;
-    if (typeof v === 'number') return isFinite(v) ? v : null;
+    if (typeof v === 'number') return validTimeMs(v) ? v : null;
     if (typeof v !== 'string') return null;
     var s = v.trim();
     if (!s) return null;
     if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
       var t = parseDayKey(s);
-      return isFinite(t) ? t : null;
+      return validTimeMs(t) ? t : null;
     }
     var t2 = Date.parse(s);
-    return isFinite(t2) ? t2 : null;
+    return validTimeMs(t2) ? t2 : null;
   }
   function toLocalInput(ms) {
     if (ms == null || !isFinite(ms)) return '';
@@ -1431,7 +1438,7 @@ body.compact #kpiSessHint{display:none}
       label: typeof r.label === 'string' ? r.label : '',
       start: parseTimeValue(r.start), end: parseTimeValue(r.end), day: day, active: !!r.active,
       input: input, output: output, cacheWrite: cw, cacheRead: cr, cost: cost, models: models,
-      importedAt: typeof r.importedAt === 'number' && isFinite(r.importedAt) ? r.importedAt : now
+      importedAt: validTimeMs(r.importedAt) ? r.importedAt : now
     };
   }
   function detectRowType(row) {
@@ -1552,6 +1559,9 @@ body.compact #kpiSessHint{display:none}
     if (opts.sample) obj.sample = true;
     return obj;
   }
+  function isoTimeOrEmpty(ms) {
+    return validTimeMs(ms) ? new Date(ms).toISOString() : '';
+  }
   function toCSV(records, options) {
     options = options || {};
     var sample = !!options.sample;
@@ -1563,8 +1573,8 @@ body.compact #kpiSessHint{display:none}
       var models = Array.isArray(r.models) ? r.models.map(function (m) { return m && m.name ? m.name : ''; }).filter(Boolean).join('; ') : '';
       var row = [
         csvEscape(r.id, true), csvEscape(r.kind, true), csvEscape(r.source, true), csvEscape(r.label == null ? '' : r.label, true),
-        csvEscape(r.start == null ? '' : new Date(r.start).toISOString(), false),
-        csvEscape(r.end == null ? '' : new Date(r.end).toISOString(), false),
+        csvEscape(isoTimeOrEmpty(r.start), false),
+        csvEscape(isoTimeOrEmpty(r.end), false),
         csvEscape(r.day == null ? '' : r.day, true),
         csvEscape(r.active ? 'true' : 'false', false),
         csvEscape(num(r.input), false), csvEscape(num(r.output), false), csvEscape(num(r.cacheWrite), false), csvEscape(num(r.cacheRead), false),
@@ -2386,19 +2396,34 @@ body.compact #kpiSessHint{display:none}
   }
 
   // ---------- Connect (live gist sync) ----------
+  var DATA_STALE_MS = 2 * 60 * 60 * 1000;
+  function cleanCfgTime(v, now) {
+    if (typeof v !== 'number' || !validTimeMs(v)) return null;
+    return v > now ? now : v;
+  }
+  // Time the connector generated the current data. Falls back to the last fetch time for older saved configs.
+  function dataTimeTs() {
+    if (!connectCfg) return null;
+    return connectCfg.dataAt != null ? connectCfg.dataAt : (connectCfg.lastSyncAt || null);
+  }
   function loadConnectCfg() {
     try {
       var raw = localStorage.getItem(CONNECT_KEY);
       if (!raw) return null;
       var o = JSON.parse(raw);
       if (!o || typeof o !== 'object' || typeof o.gistId !== 'string' || !/^[0-9a-f]{20,40}$/i.test(o.gistId)) return null;
-      return { gistId: o.gistId.toLowerCase(), lastSyncAt: typeof o.lastSyncAt === 'number' && isFinite(o.lastSyncAt) ? o.lastSyncAt : null };
+      var now = Date.now();
+      return {
+        gistId: o.gistId.toLowerCase(),
+        lastSyncAt: cleanCfgTime(o.lastSyncAt, now),
+        dataAt: cleanCfgTime(o.dataAt, now)
+      };
     } catch (e) { return null; }
   }
   function saveConnectCfg() {
     try {
       if (!connectCfg) localStorage.removeItem(CONNECT_KEY);
-      else localStorage.setItem(CONNECT_KEY, JSON.stringify({ gistId: connectCfg.gistId, lastSyncAt: connectCfg.lastSyncAt }));
+      else localStorage.setItem(CONNECT_KEY, JSON.stringify({ gistId: connectCfg.gistId, lastSyncAt: connectCfg.lastSyncAt, dataAt: connectCfg.dataAt == null ? null : connectCfg.dataAt }));
     } catch (e) { storageFailed = true; updateStorageNotice(); }
   }
   function syncErr(msg) { var e = new Error(msg); e.userMessage = msg; return e; }
@@ -2477,6 +2502,8 @@ body.compact #kpiSessHint{display:none}
       });
       state.records = state.records.filter(function (r) { return r && r.source !== 'sync'; }).concat(incoming);
       state.live = parseLiveLimits(data.limits, now);
+      var dataAt = parseTimeValue(data.generatedAt);
+      connectCfg.dataAt = dataAt != null && dataAt > now ? now : dataAt;
       connectCfg.lastSyncAt = now;
       saveConnectCfg();
       saveState();
@@ -2512,6 +2539,22 @@ body.compact #kpiSessHint{display:none}
     if (h < 24) return h + ' hr ago';
     return Math.floor(h / 24) + ' d ago';
   }
+  // "5 hr" style span, used as "Data 5 hr old".
+  function syncSpan(ts) {
+    if (!ts) return '';
+    var diff = Math.max(0, Date.now() - ts);
+    if (diff < 60000) return 'just now';
+    var min = Math.floor(diff / 60000);
+    if (min < 60) return min + ' min';
+    var h = Math.floor(min / 60);
+    if (h < 24) return h + ' hr';
+    return Math.floor(h / 24) + ' d';
+  }
+  function isDataStale() {
+    if (!connectCfg) return false;
+    var ts = dataTimeTs();
+    return ts != null && (Date.now() - ts > DATA_STALE_MS);
+  }
   function isPhoneView() {
     try { return !!(window.matchMedia && window.matchMedia('(max-width: 639px)').matches); } catch (e) { return false; }
   }
@@ -2520,11 +2563,15 @@ body.compact #kpiSessHint{display:none}
     if (!btn || !lbl) return;
     var connected = !!connectCfg;
     var failed = connected && syncStatus === 'error';
+    var stale = connected && !failed && isDataStale();
+    var ts = connected ? dataTimeTs() : null;
     btn.classList.toggle('sync-error', failed);
-    dot.hidden = !connected || failed;
+    btn.classList.toggle('data-stale', stale);
+    dot.hidden = !connected || failed || stale;
     if (!connected) lbl.textContent = 'Connect';
     else if (failed) lbl.textContent = 'Sync problem';
-    else if (connectCfg.lastSyncAt) lbl.textContent = 'Synced ' + syncAge(connectCfg.lastSyncAt);
+    else if (stale) lbl.textContent = 'Data ' + syncSpan(ts) + ' old';
+    else if (ts) lbl.textContent = 'Updated ' + syncAge(ts);
     else lbl.textContent = 'Syncing...';
   }
   function updateConnectUi() {
@@ -2536,11 +2583,19 @@ body.compact #kpiSessHint{display:none}
     conn.hidden = !connected;
     $('connectIosNote').hidden = !(connected && isPhoneView());
     if (connected) {
-      var last = connectCfg.lastSyncAt ? 'Last synced ' + syncAge(connectCfg.lastSyncAt) : 'Not synced yet';
+      var checked = connectCfg.lastSyncAt ? 'Last checked ' + syncAge(connectCfg.lastSyncAt) : 'Not synced yet';
       var st = $('connectStatus');
-      if (syncStatus === 'error' && syncError) st.textContent = syncError.replace(/\.?$/, '.') + (connectCfg.lastSyncAt ? ' Last synced ' + syncAge(connectCfg.lastSyncAt) : '');
-      else if (syncing) st.textContent = connectCfg.lastSyncAt ? last + '. Syncing...' : 'Syncing...';
-      else st.textContent = last;
+      var staleMsg = '';
+      if (isDataStale()) {
+        staleMsg = 'The connector last sent data ' + syncAge(dataTimeTs()) + '. It only runs while that computer is awake. If it is on, run python3 connector/sync.py status there.';
+      }
+      if (syncStatus === 'error' && syncError) {
+        st.textContent = syncError.replace(/\.?$/, '.') + (staleMsg ? ' ' + staleMsg : '') + (connectCfg.lastSyncAt ? ' Last checked ' + syncAge(connectCfg.lastSyncAt) + '.' : '');
+      } else if (syncing) {
+        st.textContent = (staleMsg ? staleMsg + ' ' : '') + (connectCfg.lastSyncAt ? checked + '. Syncing...' : 'Syncing...');
+      } else {
+        st.textContent = staleMsg ? staleMsg + ' ' + checked + '.' : checked;
+      }
       $('connectSyncNow').disabled = syncing;
     }
   }
@@ -2566,7 +2621,7 @@ body.compact #kpiSessHint{display:none}
     }
     $('connectError').hidden = true;
     $('connectError').textContent = '';
-    connectCfg = { gistId: m[0].toLowerCase(), lastSyncAt: null };
+    connectCfg = { gistId: m[0].toLowerCase(), lastSyncAt: null, dataAt: null };
     saveConnectCfg();
     syncStatus = 'idle';
     syncError = '';
