@@ -1,0 +1,3957 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; manifest-src data:; connect-src https://api.github.com https://gist.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Claude usage">
+<title>Claude usage</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAABs0lEQVR42u3csQ0AIQwEQeeUQ5tulR6ogACJwDKz+gIsbuKPIR0KTyA4BIfgEByCQ3AIDsEhOASHBIfgEByCQ3AIDsEhOASH4JDgEByCQ3AIDsEhOASH4BAcEhyCQ3AIDsEhOASH4BAcum3mevjBAQcccMABBxyCQ3AIDsEBBxxwwAEHHHDAAQcccMABh+AQHIJDcMABBxxwwAEHHHDAAQcccMAhOASH4BAccMABBxxwVB4GDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADjh9wGAYOw8BhGDjggAMOOOBwAxxugMMNcMABBxxwwAGHYeAwDBxwwAEHHHDAAYcb4HADHHDAAQcccMBhGDgMAwcccMABBxxwwOEGONwABxxwwAEHHHAYBg7DwGEYOOCAAw444HADHG6Aww1wwOEntSoaHIJDcAgOwSE4BIfgEByCQ3BIcAgOwSE4BIfgEByCQ3AIDgkOwSE4BIfgEByCQ3AIDsEhwSE4BIfgEByCQ3AIDrVpA+McPAyIeZFRAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAABs0lEQVR42u3csQ0AIQwEQeeUQ5tulR6ogACJwDKz+gIsbuKPIR0KTyA4BIfgEByCQ3AIDsEhOASHBIfgEByCQ3AIDsEhOASH4JDgEByCQ3AIDsEhOASH4BAcEhyCQ3AIDsEhOASH4BAcum3mevjBAQcccMABBxyCQ3AIDsEBBxxwwAEHHHDAAQcccMABh+AQHIJDcMABBxxwwAEHHHDAAQcccMAhOASH4BAccMABBxxwVB4GDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADDjjggAMOOOCAAw444IADjh9wGAYOw8BhGDjggAMOOOBwAxxugMMNcMABBxxwwAGHYeAwDBxwwAEHHHDAAYcb4HADHHDAAQcccMBhGDgMAwcccMABBxxwwOEGONwABxxwwAEHHHAYBg7DwGEYOOCAAw444HADHG6Aww1wwOEntSoaHIJDcAgOwSE4BIfgEByCQ3BIcAgOwSE4BIfgEByCQ3AIDgkOwSE4BIfgEByCQ3AIDsEhwSE4BIfgEByCQ3AIDrVpA+McPAyIeZFRAAAAAElFTkSuQmCC">
+<style>
+:root{
+  --bg:#0b0b0b; --surface:#151515; --border:rgba(255,255,255,.08); --ink:#efefef;
+  --secondary:#9c9c9c; --grid:#262626; --accent:#338ced; --warn:#fbb315; --crit:#dc3c3d; --good:#0aac23;
+  --radius:12px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{background:var(--bg)}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,p,dl,dd,dt,ul,ol,fieldset,legend{margin:0;padding:0}
+ul,ol{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+svg text{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.scatter-dot:focus{stroke:#efefef; stroke-width:2.5}
+.wrap{max-width:1280px; margin:0 auto; padding:20px clamp(14px,3vw,32px) 28px}
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:4px 0 16px}
+.topbar h1{font-size:20px; font-weight:600; letter-spacing:-.01em}
+.actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:44px; padding:0 14px; border-radius:9px; border:1px solid rgba(255,255,255,.14);
+  background:transparent; color:var(--ink); font-size:14px; font-weight:500; line-height:1.2;
+  text-decoration:none; white-space:nowrap;
+}
+.btn:hover{background:rgba(255,255,255,.05)}
+.btn:disabled{opacity:.4; cursor:not-allowed}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#07131f; font-weight:600}
+.btn.primary:hover{background:#4b9bf0}
+.btn.small{min-height:44px; padding:0 12px; font-size:13px}
+.btn.icon{min-width:44px; padding:0}
+.btn .dot{width:7px; height:7px; background:var(--good)}
+.btn.sync-error{color:var(--warn); border-color:rgba(251,179,21,.5)}
+.text-btn{min-height:32px; padding:0 6px; border-color:transparent; background:transparent; color:var(--secondary); font-weight:500}
+.text-btn:hover{background:transparent; color:var(--ink); text-decoration:underline}
+.text-btn:disabled{opacity:1; color:var(--secondary); cursor:not-allowed}
+@media (pointer:coarse){.text-btn{min-width:44px; min-height:44px}}
+.menu-wrap{position:relative}
+.menu{
+  position:absolute; right:0; top:calc(100% + 6px); z-index:60; min-width:170px;
+  background:#1b1b1b; border:1px solid rgba(255,255,255,.14); border-radius:10px; padding:6px;
+  display:flex; flex-direction:column; gap:2px;
+}
+.menu button{
+  min-height:44px; padding:0 12px; border:0; border-radius:7px; background:transparent;
+  color:var(--ink); font-size:14px; text-align:left; white-space:nowrap;
+}
+.menu button:hover{background:rgba(255,255,255,.07)}
+
+.notice{
+  margin:0 0 14px; padding:10px 14px; border-radius:10px; border:1px solid rgba(251,179,21,.4);
+  background:rgba(251,179,21,.08); color:var(--ink); font-size:14px;
+}
+.banner{
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  margin:0 0 14px; padding:10px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.12);
+  background:var(--surface); font-size:14px;
+}
+
+main{display:flex; flex-direction:column; gap:16px}
+.empty{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:28px 22px; display:flex; flex-direction:column; gap:16px; align-items:flex-start;
+}
+.empty p{font-size:16px; color:var(--ink)}
+.empty-actions{display:flex; gap:8px; flex-wrap:wrap}
+
+.kpis{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); gap:16px}
+.card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:18px; min-width:0;
+}
+.kpi{display:flex; flex-direction:column; gap:8px}
+.card-title{font-size:14px; font-weight:600; color:var(--ink); letter-spacing:0}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:8px}
+.card-tools{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.legend{display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--secondary)}
+.legend .sw{display:inline-block; width:10px; height:10px; border-radius:2px; margin-left:6px}
+.legend .sw:first-child{margin-left:0}
+.sub{font-size:13px; color:var(--secondary); line-height:1.45}
+.sub.strong{color:var(--ink)}
+.big{font-size:34px; font-weight:600; line-height:1.1; letter-spacing:-.02em; font-variant-numeric:proportional-nums; overflow-wrap:anywhere}
+.big.countdown{font-variant-numeric:tabular-nums; white-space:nowrap}
+.big.countdown.is-text{white-space:normal}
+.big.is-text{font-size:16px; font-weight:500; letter-spacing:0; line-height:1.3; padding:6px 0}
+.quiet{font-size:14px; color:var(--secondary); padding:28px 0; text-align:center}
+.footnote{font-size:13px; color:var(--secondary); line-height:1.5; padding:2px 2px 0}
+
+.kv{display:flex; flex-direction:column; gap:2px; margin-top:2px}
+.kv>div{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+.kv dt{font-size:13px; color:var(--secondary)}
+.kv dd{font-size:13px; color:var(--ink); text-align:right}
+.kv.two{margin-top:6px}
+.kv.two>div{display:flex; justify-content:space-between}
+
+.quota-grid{display:flex; flex-wrap:wrap; align-items:center; gap:8px 6px; min-width:0}
+.quota-block{flex:0 1 167px; min-width:0}
+.quota-week{flex:1 1 116px}
+.quota-week{display:flex; flex-direction:column; gap:2px}
+.quota-row{display:flex; align-items:center; gap:6px; min-width:0}
+.ring-wrap{position:relative; width:58px; height:58px; flex:0 0 auto}
+.ring-wrap svg{display:block; width:58px; height:58px}
+.ring-wrap .ring-center{font-size:14px}
+#kpiQuota .card-title{margin-bottom:4px}
+#kpiQuota .quota-line, #kpiQuota .quota-line.small{font-size:12px; line-height:1.3}
+#kpiQuota .quota-status{font-size:12px; line-height:1.3}
+#kpiQuota .bar{margin:2px 0 0; height:7px}
+.ring-bg{fill:none; stroke:rgba(255,255,255,.08); stroke-width:8}
+.ring-fg{fill:none; stroke:var(--accent); stroke-width:8; stroke-linecap:round; transition:stroke-dashoffset .3s ease}
+.ring-center{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:16px; font-weight:600; letter-spacing:-.01em; text-align:center; padding:0 6px;
+}
+.quota-main{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px}
+.quota-line{font-size:14px; color:var(--ink); overflow-wrap:anywhere}
+.quota-line .quota-label{display:block; color:var(--secondary)}
+.quota-line.small{font-size:13px; color:var(--secondary)}
+.quota-status{font-size:13px; font-weight:500; min-height:0}
+.quota-status.warn{color:var(--warn)}
+.quota-status.crit{color:var(--crit)}
+.bar{height:8px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden; margin:4px 0 2px}
+.bar-fill{height:100%; width:0; border-radius:999px; background:var(--accent); transition:width .3s ease}
+#kpiQuota .btn{align-self:flex-start; margin-top:2px}
+#kpiQuota{padding:16px 14px}
+#kpiQuota .kv.two{flex-direction:row; flex-wrap:wrap; gap:2px 18px; margin-top:6px}
+#kpiQuota .kv.two>div{gap:6px}
+#kpiQuota #kpiCostNote{margin-top:-2px}
+.ring-center.crit{color:var(--crit)}
+.ring-center.warn{color:var(--warn)}
+
+.active-line{display:flex; align-items:center; gap:7px; font-size:13px; color:var(--ink)}
+.dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--muted,#6b6b6b); flex:0 0 auto}
+.dot.on{background:var(--accent)}
+#kpiSessions .big{margin-top:2px}
+
+.row{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:16px}
+.span-8{grid-column:span 8}
+.span-4{grid-column:span 4}
+.span-12{grid-column:span 12}
+
+.chart-box{width:100%; position:relative}
+.chart-box svg{display:block; width:100%; height:auto; overflow:visible}
+#scatterChart{padding-top:6px}
+.band{cursor:default; outline:none}
+.band .band-ring{opacity:0}
+.band:focus .band-ring{opacity:1}
+.band:hover .band-ring{opacity:1}
+.chart-empty{padding:28px 0; text-align:center; font-size:14px; color:var(--secondary)}
+
+.donut-box{width:100%}
+.donut-box svg{display:block; margin:0 auto; max-width:100%; height:auto}
+.legend-list{display:flex; flex-direction:column; gap:6px; margin-top:10px}
+.legend-list li{display:grid; grid-template-columns:12px 1fr auto auto; align-items:center; gap:8px; font-size:13px}
+.legend-list .sw{width:10px; height:10px; border-radius:2px; display:inline-block}
+.legend-list .lname{color:var(--ink)}
+.legend-list .ltok{color:var(--secondary); text-align:right}
+.legend-list .lpct{color:var(--secondary); min-width:44px; text-align:right}
+
+.table-wrap{width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch}
+table.data{width:100%; border-collapse:collapse; font-size:13px}
+table.data th, table.data td{padding:9px 10px; border-bottom:1px solid var(--grid); text-align:left; vertical-align:middle}
+table.data th{color:var(--secondary); font-weight:500; white-space:nowrap}
+table.data td.num, table.data th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+table.data tbody tr:last-child td{border-bottom:0}
+table.data .label-cell{max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+table.data .actions-cell{white-space:nowrap}
+table.data .actions-cell .btn{margin-right:4px}
+table.data .actions-cell .btn:last-child{margin-right:0}
+.sessions-wrap{overflow-x:auto}
+.sessions-wrap table.data{min-width:820px}
+.sessions-wrap table.data th, .sessions-wrap table.data td{white-space:nowrap}
+.sessions-wrap table.data .label-cell{max-width:240px}
+.outlier-row td{color:var(--ink)}
+.row-actions{display:inline-flex; gap:6px}
+
+.tips{display:flex; flex-direction:column; gap:18px}
+.tip{display:flex; flex-direction:column; gap:4px}
+.tip-sev{display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--secondary); font-weight:500}
+.tip-sev.warn{color:var(--warn)}
+.tip-sev.good{color:var(--good)}
+.tip-title{font-size:14px; font-weight:600; color:var(--ink)}
+.tip-body{font-size:13px; color:var(--secondary); line-height:1.5; overflow-wrap:anywhere}
+
+.tooltip{
+  position:fixed; z-index:300; max-width:280px; padding:10px 12px; border-radius:9px;
+  background:#1d1d1d; border:1px solid rgba(255,255,255,.14); color:var(--ink);
+  font-size:13px; line-height:1.45; pointer-events:none;
+}
+.tooltip .tt-title{font-weight:600; margin-bottom:4px}
+.tooltip .tt-row{display:flex; justify-content:space-between; gap:16px}
+.tooltip .tt-label{color:var(--secondary)}
+.tooltip .tt-val{font-variant-numeric:tabular-nums; text-align:right}
+
+.toast{
+  position:fixed; left:50%; transform:translateX(-50%); bottom:calc(18px + env(safe-area-inset-bottom));
+  z-index:250; display:flex; align-items:center; gap:12px; width:max-content; max-width:calc(100vw - 28px);
+  padding:8px 10px 8px 14px; border-radius:10px; background:#1d1d1d; border:1px solid rgba(255,255,255,.16);
+  font-size:14px; color:var(--ink);
+}
+.toast #toastText{overflow-wrap:anywhere}
+.toast .btn{flex:0 0 auto}
+
+.bottom-cta{display:none}
+
+dialog{
+  position:fixed; inset:0; margin:auto; padding:20px; border-radius:16px; border:1px solid rgba(255,255,255,.12);
+  background:var(--surface); color:var(--ink); width:min(580px,calc(100vw - 24px)); max-height:min(90dvh,820px);
+  overflow:auto; overscroll-behavior:contain;
+}
+dialog::backdrop{background:rgba(0,0,0,.66)}
+.dialog-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px}
+.dialog-head h2{font-size:18px; font-weight:600}
+.tabs{display:flex; gap:6px; margin-bottom:14px; border-bottom:1px solid var(--grid); padding-bottom:8px}
+.tabs button{
+  min-height:44px; padding:0 14px; border-radius:8px; border:1px solid transparent; background:transparent;
+  color:var(--secondary); font-size:14px; font-weight:500;
+}
+.tabs button[aria-selected="true"]{background:rgba(255,255,255,.07); color:var(--ink); border-color:rgba(255,255,255,.1)}
+.field{display:flex; flex-direction:column; gap:5px; margin-bottom:12px; min-width:0}
+.field>span{font-size:13px; color:var(--secondary)}
+input[type="text"], input[type="number"], input[type="datetime-local"], select, textarea{
+  width:100%; min-height:44px; padding:9px 11px; border-radius:8px; border:1px solid rgba(255,255,255,.14);
+  background:#0f0f0f; color:var(--ink); font-size:16px; line-height:1.3;
+}
+textarea{resize:vertical; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:16px; line-height:1.45}
+select{min-width:0}
+input::placeholder, textarea::placeholder{color:#6f6f6f}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.field-row.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.check{display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:14px; margin:-2px 0 6px; cursor:pointer}
+.check input{width:18px; height:18px; accent-color:var(--accent)}
+.form-error{
+  margin:2px 0 12px; padding:9px 11px; border-radius:8px; border:1px solid rgba(220,60,61,.5);
+  background:rgba(220,60,61,.1); color:var(--ink); font-size:14px;
+}
+.dialog-actions{display:flex; justify-content:flex-end; gap:8px; margin-top:14px; flex-wrap:wrap}
+.drop{border:1px dashed rgba(255,255,255,.2); border-radius:10px; padding:12px; margin-bottom:8px}
+.drop.drag{border-color:var(--accent); background:rgba(51,140,237,.06)}
+.drop textarea{margin-top:0}
+.file-btn{position:relative; overflow:hidden}
+.file-btn input{position:absolute; inset:0; opacity:0; cursor:pointer}
+.cmds{display:flex; flex-direction:column; gap:8px; margin:12px 0 4px}
+.cmd{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:8px 10px; border-radius:8px; background:#0f0f0f; border:1px solid var(--border)}
+.cmd code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; color:var(--ink); overflow-wrap:anywhere}
+#connectDialog .cmd{flex-wrap:nowrap; margin:10px 0 14px}
+#connectDialog .cmd code{min-width:0; font-size:12px}
+#connectDialog .cmd .btn{flex:0 0 auto}
+#connectConnected .dialog-actions .btn{flex:1 1 auto}
+.warn-list{display:flex; flex-direction:column; gap:4px; margin:6px 0 0; font-size:13px; color:var(--warn)}
+fieldset.match{border:1px solid var(--border); border-radius:10px; padding:12px 12px 4px; margin:4px 0 12px}
+fieldset.match legend{padding:0 6px; font-size:13px; color:var(--secondary)}
+#limitsForm>.field, #limitsForm>.field-row{margin-bottom:12px}
+#limitsForm .sub{margin-bottom:10px}
+#limitsForm .field-row .field{margin-bottom:12px}
+
+@media (min-width:1000px){
+  .kpi{gap:4px}
+  .kpis .card, .kpis #kpiQuota{padding:14px}
+}
+@media (min-width:1000px) and (max-width:1199px){
+  .kpis{gap:10px}
+  .kpis .card, .kpis #kpiQuota{padding:12px}
+  .kpis .big{font-size:27px}
+}
+@media (max-width:999px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .span-8,.span-4,.span-12{grid-column:span 2}
+}
+@media (max-width:639px){
+  .wrap{padding:14px 14px 24px; padding-left:max(14px,env(safe-area-inset-left)); padding-right:max(14px,env(safe-area-inset-right)); padding-top:max(14px,env(safe-area-inset-top))}
+  body{font-size:16px; padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .kpis{grid-template-columns:minmax(0,1fr); gap:12px}
+  .row{grid-template-columns:minmax(0,1fr); gap:12px}
+  .span-8,.span-4,.span-12{grid-column:auto}
+  .card{padding:16px}
+  .topbar{padding:2px 0 12px; align-items:flex-start}
+  .actions{gap:4px; width:100%}
+  .actions>.btn, .actions>.menu-wrap{flex:1 1 auto}
+  .actions>.btn, .menu-wrap>.btn{padding:0 8px; font-size:13px}
+  .menu-wrap>.btn{width:100%}
+  .big{font-size:34px}
+  .field-row, .field-row.four{grid-template-columns:1fr 1fr}
+  #btnLog{display:none}
+  .bottom-cta{
+    display:block; position:fixed; left:0; right:0; bottom:0; z-index:120;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:var(--bg); border-top:1px solid var(--border);
+  }
+  .bottom-cta .btn{width:100%}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .empty{padding:22px 16px}
+  dialog{
+    inset:auto 0 0 0; margin:0; width:100%; max-width:100%; max-height:92dvh;
+    border-radius:16px 16px 0 0; padding-bottom:calc(20px + env(safe-area-inset-bottom));
+  }
+  .field-row.four{grid-template-columns:1fr 1fr}
+  #logDialog .field-row:not(.four), #limitsDialog .field-row{grid-template-columns:1fr}
+  .sessions-wrap table.data{min-width:760px}
+}
+@media (max-width:379px){
+  .actions>.btn, .menu-wrap>.btn, body.compact .actions .btn{padding:0 5px}
+}
+@media (max-width:400px){
+  .field-row.four{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:639px){
+  .sessions-wrap{overflow-x:visible}
+  .sessions-wrap table.data{display:block; min-width:0}
+  .sessions-wrap table.data thead{display:none}
+  .sessions-wrap table.data tbody{display:flex; flex-direction:column; gap:10px}
+  .sessions-wrap table.data tr{display:grid; grid-template-columns:auto auto auto 1fr; grid-template-areas:"label label label cost" "start model dur dur" "in out cr cr" "actions actions actions actions"; gap:2px 10px; padding:10px 12px; border:1px solid var(--grid); border-radius:10px}
+  .sessions-wrap table.data td{padding:0; border:0; white-space:normal; overflow:visible; max-width:none}
+  .sessions-wrap table.data td.num{text-align:left}
+  .sessions-wrap table.data td.s-label{grid-area:label; font-weight:600; color:var(--ink); max-width:none; overflow:visible; white-space:normal}
+  .sessions-wrap table.data td.s-cost{grid-area:cost; text-align:right; color:var(--ink); white-space:nowrap}
+  .sessions-wrap table.data td.s-start{grid-area:start; color:var(--secondary); font-size:12px; white-space:nowrap}
+  .sessions-wrap table.data td.s-model{grid-area:model; color:var(--secondary); font-size:12px; white-space:nowrap}
+  .sessions-wrap table.data td.s-dur{grid-area:dur; color:var(--secondary); font-size:12px; white-space:nowrap}
+  .sessions-wrap table.data td.s-in{grid-area:in; font-size:12px; white-space:nowrap}
+  .sessions-wrap table.data td.s-out{grid-area:out; font-size:12px; white-space:nowrap}
+  .sessions-wrap table.data td.s-cr{grid-area:cr; font-size:12px; white-space:nowrap}
+  .sessions-wrap table.data td.s-in::before{content:"Input "; color:var(--secondary)}
+  .sessions-wrap table.data td.s-out::before{content:"Output "; color:var(--secondary)}
+  .sessions-wrap table.data td.s-cr::before{content:"Cached "; color:var(--secondary)}
+  .sessions-wrap table.data td.s-actions{grid-area:actions; display:flex; gap:4px; justify-content:flex-start; margin-top:2px; white-space:normal}
+}
+
+/* Compact view: countdown, quota, tokens today, pace, top tip only. */
+body.compact .wrap{padding-top:10px; padding-bottom:14px}
+body.compact .topbar{padding:0 0 8px}
+body.compact .footnote, body.compact #rowCharts, body.compact #rowSessions{display:none !important}
+body.compact #rowMiddle{display:block}
+body.compact #cardScatter{display:none !important}
+body.compact #cardTips{grid-column:auto}
+body.compact .card{padding:10px 12px}
+body.compact .kpis{gap:8px; grid-template-columns:repeat(2,minmax(0,1fr))}
+body.compact .kpi{gap:2px}
+body.compact #kpiSessions{display:none}
+body.compact #kpiReset{order:1}
+body.compact #kpiQuota{order:2}
+body.compact #kpiTokens{order:3}
+body.compact #kpiPace{order:4}
+body.compact .big{font-size:32px}
+body.compact .big.is-text{font-size:14px}
+body.compact .card-title{font-size:13px; color:var(--secondary); font-weight:500}
+body.compact .sub{font-size:13px; line-height:1.35}
+body.compact #kpiTokens .kv{display:flex; flex-direction:column; gap:0}
+body.compact #kpiTokens .kv dt, body.compact #kpiTokens .kv dd{font-size:13px}
+body.compact #kpiQuota .kv.two, body.compact #kpiQuota #kpiUnpriced, body.compact #kpiQuota #kpiCostNote{display:none}
+body.compact .quota-grid{gap:10px}
+body.compact .quota-week{padding-top:0; gap:2px}
+body.compact .quota-row{gap:6px}
+body.compact .ring-wrap, body.compact .ring-wrap svg{width:44px; height:44px}
+body.compact .ring-center{font-size:12px}
+body.compact #kpiQuota .quota-line, body.compact #kpiQuota .quota-line.small{font-size:12px; line-height:1.3}
+body.compact .quota-status{font-size:11px; line-height:1.3}
+body.compact .bar{margin:1px 0 0; height:6px}
+body.compact #kpiQuota .btn{display:none}
+body.compact #kpiQuota{padding:9px 11px}
+body.compact #kpiReset{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px}
+body.compact #kpiReset .big{font-size:24px; line-height:1.15}
+body.compact #kpiReset .big.is-text{font-size:14px; padding:0}
+body.compact #kpiReset .sub{font-size:12px}
+body.compact .banner{padding:6px 10px; gap:8px; flex-wrap:nowrap; font-size:12px; align-items:center; margin-bottom:8px; white-space:nowrap}
+body.compact .banner>span{overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1 1 auto}
+body.compact .banner .btn{min-height:32px; padding:0 8px; font-size:12px; flex:0 0 auto}
+body.compact .tips{gap:0}
+body.compact .tips li:not(:first-child){display:none}
+body.compact #rowMiddle{margin-top:0}
+body.compact #cardTips{padding:10px 12px}
+body.compact #cardTips .card-head{display:none}
+body.compact #cardTips .tip{padding-left:0; gap:2px}
+body.compact #cardTips .tip-body{font-size:13px; line-height:1.4}
+body.compact .banner{padding:8px 12px; font-size:13px; gap:8px; margin-bottom:10px}
+body.compact .notice{margin-bottom:10px}
+body.compact #kpiSessHint{display:none}
+@media (max-width:639px){
+  body.compact .wrap{padding:8px 12px 10px}
+  body.compact .topbar h1{display:none}
+  body.compact .topbar{justify-content:flex-end; padding:0 0 6px}
+  body.compact .actions{gap:6px}
+  body.compact .btn{min-height:36px; padding:0 9px; font-size:13px}
+  body.compact .kpis{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+  body.compact #kpiReset, body.compact #kpiQuota{grid-column:1 / -1}
+  body.compact #kpiReset{border-bottom:0; border-radius:var(--radius) var(--radius) 0 0}
+  body.compact #kpiQuota{margin-top:-8px; border-radius:0 0 var(--radius) var(--radius)}
+  body.compact #kpiQuota .card-title, body.compact .banner-long{display:none}
+  body.compact #kpiTokens{order:3}
+  body.compact #kpiPace{order:4}
+  body.compact .card{padding:9px 11px}
+  body.compact .big, body.compact #kpiTokens .big, body.compact #kpiPace .big{font-size:23px}
+  body.compact #countdownText{font-size:22px}
+  body.compact #kpiTokens .kv{display:grid; grid-template-columns:minmax(0,1fr); gap:0}
+  body.compact #kpiTokens .kv dt, body.compact #kpiTokens .kv dd{font-size:11px; line-height:1.3}
+  body.compact #kpiPace .sub{font-size:12px; line-height:1.3}
+  body.compact #cardTips{padding:8px 11px}
+  body.compact #cardTips .card-head{display:none}
+  body.compact #cardTips .tip-title{font-size:13px}
+  body.compact #cardTips .tip-body{font-size:12px; line-height:1.4}
+  body.compact .tips{gap:0}
+  body.compact .bottom-cta{padding-top:6px; padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  body.compact{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+  body.compact .bottom-cta .btn{min-height:40px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{transition:none !important; animation:none !important; scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <h1>Claude usage</h1>
+    <nav class="actions" aria-label="Actions">
+      <button type="button" class="btn primary" id="btnLog">Log usage</button>
+      <button type="button" class="btn" id="btnCompact" aria-pressed="false">Compact</button>
+      <div class="menu-wrap">
+        <button type="button" class="btn" id="btnExport" aria-haspopup="menu" aria-expanded="false">Export</button>
+        <div class="menu" id="exportMenu" role="menu" aria-label="Export" hidden>
+          <button type="button" role="menuitem" id="expCsv">CSV</button>
+          <button type="button" role="menuitem" id="expJson">JSON</button>
+          <button type="button" role="menuitem" id="expCopy">Copy JSON</button>
+        </div>
+      </div>
+      <button type="button" class="btn" id="btnConnect"><span class="dot" id="connectDot" hidden></span><span id="connectLabel">Connect</span></button>
+      <button type="button" class="btn" id="btnLimits">Limits</button>
+    </nav>
+  </header>
+
+  <div class="notice" id="storageNotice" role="status" hidden>Browser storage is unavailable. Data will not be saved.</div>
+
+  <div class="banner" id="sampleBanner" hidden>
+    <span>Sample data<span class="banner-long">. These numbers are made up.</span></span>
+    <button type="button" class="btn small" id="btnClearSample">Clear Sample Data</button>
+  </div>
+
+  <main>
+    <section class="empty" id="emptyState" hidden>
+      <p>No usage logged yet. Log a session or import a ccusage export to see your numbers.</p>
+      <div class="empty-actions">
+        <button type="button" class="btn" id="emptyLog">Log usage</button>
+        <button type="button" class="btn" id="emptyImport">Import</button>
+      </div>
+    </section>
+
+    <section class="kpis" id="kpiRow" aria-label="Summary">
+      <article class="card kpi" id="kpiTokens">
+        <h2 class="card-title">Tokens used today</h2>
+        <div class="big" id="kpiTodayTotal">0</div>
+        <dl class="kv" id="kpiTodayList">
+          <div><dt>Input</dt><dd id="kpiTodayInput">0</dd></div>
+          <div><dt>Output</dt><dd id="kpiTodayOutput">0</dd></div>
+          <div><dt>Cache writes</dt><dd id="kpiTodayCw">0</dd></div>
+          <div><dt>Cached reads</dt><dd id="kpiTodayCr">+0</dd></div>
+        </dl>
+        <p class="sub" id="kpiTodayDelta"></p>
+      </article>
+
+      <article class="card kpi" id="kpiQuota">
+        <h2 class="card-title">Plan quota</h2>
+        <div class="quota-grid">
+          <div class="quota-block">
+            <div class="quota-row">
+              <div class="ring-wrap">
+                <svg viewBox="0 0 100 100" width="88" height="88" role="img" aria-labelledby="ringTitle">
+                  <title id="ringTitle">5-hour quota</title>
+                  <circle class="ring-bg" cx="50" cy="50" r="40"></circle>
+                  <circle class="ring-fg" id="ringFg" cx="50" cy="50" r="40" transform="rotate(-90 50 50)"></circle>
+                </svg>
+                <div class="ring-center" id="ringCenter">0</div>
+              </div>
+              <div class="quota-main">
+                <div class="quota-line"><span class="quota-label">5-hour</span> <span id="quota5hText">No open window yet</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="quota-block quota-week">
+            <div class="quota-line small" id="quotaWeekText">Weekly usage</div>
+            <div class="bar" id="weeklyBarWrap" role="img" aria-label="Weekly quota"><div class="bar-fill" id="weeklyBar"></div></div>
+            <div class="quota-status" id="quotaWeekStatus"></div>
+          </div>
+        </div>
+        <p class="quota-status" id="quota5hStatus"></p>
+        <dl class="kv two">
+          <div><dt>Today cost</dt><dd id="kpiTodayCost">$0.00</dd></div>
+          <div><dt>Last 7 days cost</dt><dd id="kpi7Cost">$0.00</dd></div>
+        </dl>
+        <p class="sub" id="kpiCostNote">Costs are an API-equivalent estimate</p>
+        <p class="sub" id="kpiUnpriced" hidden></p>
+        <button type="button" class="btn small" id="btnSetLimit">Set your limit</button>
+      </article>
+
+      <article class="card kpi" id="kpiReset">
+        <h2 class="card-title">Next reset</h2>
+        <div class="big countdown" id="countdownText">Starts with your next session</div>
+        <p class="sub" id="resetClock"></p>
+        <p class="sub" id="weeklyResetText"></p>
+      </article>
+
+      <article class="card kpi" id="kpiSessions">
+        <h2 class="card-title">Sessions</h2>
+        <div id="kpiSessCounts">
+          <div class="big" id="kpiSessToday">0</div>
+          <p class="sub">today</p>
+          <p class="sub" id="kpiSess7">0 in the last 7 days</p>
+          <p class="active-line" id="kpiActive"><span class="dot" id="activeDot"></span><span id="activeText">0 active now</span></p>
+        </div>
+        <p class="sub" id="kpiSessHint" hidden>Import ccusage session to count sessions</p>
+      </article>
+
+      <article class="card kpi" id="kpiPace">
+        <h2 class="card-title">Pace</h2>
+        <div class="big" id="kpiAvg">0</div>
+        <p class="sub" id="kpiAvgLabel">tokens per session, 7 days</p>
+        <p class="sub" id="kpiHealthy">Healthy average 150K</p>
+        <p class="sub strong" id="kpiBurn"></p>
+        <p class="sub" id="kpiRunout"></p>
+      </article>
+    </section>
+
+    <section class="row" id="rowCharts">
+      <article class="card span-8" id="cardDays">
+        <div class="card-head">
+          <h2 class="card-title">Last 7 days</h2>
+          <div class="card-tools">
+            <span class="legend"><span class="sw" style="background:#338ced"></span>Input<span class="sw" style="background:#b6d5f8"></span>Output</span>
+            <button type="button" class="btn small" id="toggleDaysTable" aria-pressed="false">Table</button>
+          </div>
+        </div>
+        <div class="chart-box" id="daysChart"></div>
+        <div class="table-wrap" id="daysTableWrap" hidden></div>
+        <p class="quiet" id="daysQuiet" hidden>No usage logged yet</p>
+      </article>
+
+      <article class="card span-4" id="cardDonut">
+        <div class="card-head">
+          <h2 class="card-title">Models, last 7 days</h2>
+          <button type="button" class="btn small" id="toggleDonutTable" aria-pressed="false">Table</button>
+        </div>
+        <div class="donut-box" id="donutChart"></div>
+        <ul class="legend-list" id="donutLegend"></ul>
+        <div class="table-wrap" id="donutTableWrap" hidden></div>
+        <p class="quiet" id="donutQuiet" hidden>No usage logged yet</p>
+      </article>
+    </section>
+
+    <section class="row" id="rowMiddle">
+      <article class="card span-8" id="cardScatter">
+        <div class="card-head">
+          <h2 class="card-title">Session length vs tokens</h2>
+          <button type="button" class="btn small" id="toggleScatterTable" aria-pressed="false">Table</button>
+        </div>
+        <p class="sub" id="scatterSub">Last 7 days. Outliers are more than 2.5x the median.</p>
+        <div class="chart-box" id="scatterChart"></div>
+        <div class="table-wrap" id="scatterTableWrap" hidden></div>
+        <p class="quiet" id="scatterQuiet" hidden>No usage logged yet</p>
+        <p class="sub" id="scatterNote"></p>
+      </article>
+
+      <article class="card span-4" id="cardTips">
+        <div class="card-head">
+          <h2 class="card-title">Efficiency tips</h2>
+        </div>
+        <ul class="tips" id="tipsList"></ul>
+      </article>
+    </section>
+
+    <section class="row" id="rowSessions">
+      <article class="card span-12" id="cardSessions">
+        <!-- Prices: source https://platform.claude.com/docs/en/about-claude/pricing, checked 2026-12-24. Haiku 5.5 uses its rate for prompts up to 100K tokens per request. Cost is an API-equivalent estimate. -->
+        <div class="card-head">
+          <h2 class="card-title">Recent sessions</h2>
+          <button type="button" class="btn small" id="btnShowAll" hidden>Show all</button>
+        </div>
+        <p class="sub">Cost is an API-equivalent estimate. Subscription users don't pay these rates.</p>
+        <div class="table-wrap sessions-wrap" id="sessionsTableWrap">
+          <table class="data" id="sessionsTable">
+            <thead>
+              <tr>
+                <th scope="col">Start</th>
+                <th scope="col">Label</th>
+                <th scope="col">Model</th>
+                <th scope="col">Duration</th>
+                <th scope="col" class="num">Input</th>
+                <th scope="col" class="num">Output</th>
+                <th scope="col" class="num">Cached reads</th>
+                <th scope="col" class="num">Cost</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="sessionsBody"></tbody>
+          </table>
+        </div>
+        <p class="quiet" id="sessionsEmpty" hidden>No session records yet. Session counts and the scatter chart need session rows.</p>
+        <p class="sub" id="unpricedNote" hidden></p>
+      </article>
+    </section>
+
+    <p class="footnote">Tokens are input + output + cache writes. Cached reads are shown separately (for example, + 4.2M cached reads) because they are cheap. In charts, Input means input + cache writes.</p>
+  </main>
+</div>
+
+<div class="bottom-cta">
+  <button type="button" class="btn primary" id="btnLogBottom">Log usage</button>
+</div>
+
+<dialog id="logDialog" aria-labelledby="logTitle">
+  <div class="dialog-head">
+    <h2 id="logTitle">Log usage</h2>
+    <button type="button" class="btn small" id="logClose" aria-label="Close dialog">Close</button>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Log or import">
+    <button type="button" role="tab" id="tabQuick" aria-selected="true" aria-controls="panelQuick">Quick log</button>
+    <button type="button" role="tab" id="tabPaste" aria-selected="false" aria-controls="panelPaste" tabindex="-1">Paste JSON</button>
+  </div>
+
+  <form id="panelQuick" role="tabpanel" aria-labelledby="tabQuick" novalidate>
+    <p class="sub" id="qSyncNote" hidden>Log only usage outside Claude Code on this Mac. The rest syncs by itself.</p>
+    <input type="hidden" id="editId" value="">
+    <label class="field"><span>Label (optional)</span>
+      <input id="qLabel" type="text" maxlength="80" autocomplete="off">
+    </label>
+    <div class="field-row">
+      <label class="field"><span>Model</span>
+        <select id="qModel">
+          <option value="claude-opus-5-6">Opus 5.6</option>
+          <option value="claude-sonnet-5-6">Sonnet 5.6</option>
+          <option value="claude-haiku-5-5">Haiku 5.5</option>
+          <option value="claude-fable-5-2">Fable 5.2</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label class="field" id="qModelOtherWrap" hidden><span>Model name</span>
+        <input id="qModelOther" type="text" maxlength="80" autocomplete="off" placeholder="e.g. claude-opus-4-7">
+      </label>
+    </div>
+    <div class="field-row when-row">
+      <label class="field"><span>Start</span>
+        <input id="qStart" type="datetime-local">
+      </label>
+      <label class="field"><span>Duration (minutes)</span>
+        <input id="qDuration" type="number" min="0" step="1" inputmode="numeric" value="30">
+      </label>
+    </div>
+    <label class="check"><input type="checkbox" id="qRunning"><span>Still running</span></label>
+    <div class="field-row four">
+      <label class="field"><span>Input tokens</span>
+        <input id="qInput" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+      </label>
+      <label class="field"><span>Output tokens</span>
+        <input id="qOutput" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+      </label>
+      <label class="field"><span>Cache write tokens</span>
+        <input id="qCw" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+      </label>
+      <label class="field"><span>Cache read tokens</span>
+        <input id="qCr" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+      </label>
+    </div>
+    <p class="form-error" id="qError" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="qCancel">Cancel</button>
+      <button type="submit" class="btn primary" id="qSave">Save session</button>
+    </div>
+  </form>
+
+  <div id="panelPaste" role="tabpanel" aria-labelledby="tabPaste" hidden>
+    <div class="drop" id="dropZone">
+      <label class="field"><span>Paste a ccusage export, this dashboard's JSON export, or a JSON array of rows</span>
+        <textarea id="pasteJson" rows="8" spellcheck="false" placeholder='{"daily":[...]}'></textarea>
+      </label>
+      <label class="btn small file-btn">Choose file<input id="fileInput" type="file" accept=".json,application/json,text/plain"></label>
+    </div>
+    <p class="sub" id="pastePreview" role="status"></p>
+    <ul class="warn-list" id="pasteWarnings" hidden></ul>
+    <div class="cmds">
+      <div class="cmd"><code>npx ccusage@latest daily --json</code><button type="button" class="btn small copy-cmd" data-cmd="npx ccusage@latest daily --json">Copy</button></div>
+      <div class="cmd"><code>npx ccusage@latest session --json</code><button type="button" class="btn small copy-cmd" data-cmd="npx ccusage@latest session --json">Copy</button></div>
+      <div class="cmd"><code>npx ccusage@latest blocks --json</code><button type="button" class="btn small copy-cmd" data-cmd="npx ccusage@latest blocks --json">Copy</button></div>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="pasteCancel">Cancel</button>
+      <button type="button" class="btn primary" id="pasteImport" disabled>Import</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="limitsDialog" aria-labelledby="limitsTitle">
+  <div class="dialog-head">
+    <h2 id="limitsTitle">Limits and sync</h2>
+    <button type="button" class="btn small" id="limitsClose" aria-label="Close dialog">Close</button>
+  </div>
+  <form id="limitsForm" novalidate>
+    <p class="sub">Anthropic publishes no token caps. Set your own limits, or match the percentages on Claude's usage screen.</p>
+    <div class="field-row">
+      <label class="field"><span>5-hour limit (tokens)</span>
+        <input id="lCap5h" type="text" inputmode="decimal" autocomplete="off" placeholder="Not set">
+      </label>
+      <label class="field"><span>Weekly limit (tokens)</span>
+        <input id="lCapWeek" type="text" inputmode="decimal" autocomplete="off" placeholder="Not set">
+      </label>
+    </div>
+    <label class="field"><span>Healthy average tokens per session</span>
+      <input id="lHealthy" type="text" inputmode="decimal" autocomplete="off" value="150000">
+    </label>
+    <fieldset class="match">
+      <legend>Match Claude's usage screen</legend>
+      <p class="sub">Enter the percent used that Claude shows for the 5-hour window and/or the week. The limit is worked out from tracked tokens divided by that percent. Leave blank to skip.</p>
+      <div class="field-row">
+        <label class="field"><span>5-hour % used</span>
+          <input id="lPct5h" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="e.g. 42">
+        </label>
+        <label class="field"><span>Weekly % used</span>
+          <input id="lPctWeek" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="e.g. 60">
+        </label>
+      </div>
+    </fieldset>
+    <div class="field-row">
+      <label class="field"><span>5-hour resets at (optional)</span>
+        <input id="lReset5h" type="datetime-local">
+      </label>
+      <label class="field"><span>Weekly resets at (optional)</span>
+        <input id="lResetWeek" type="datetime-local">
+      </label>
+    </div>
+    <p class="form-error" id="limitsError" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="limitsCancel">Cancel</button>
+      <button type="submit" class="btn primary">Save limits</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="connectDialog" aria-labelledby="connectTitle">
+  <div class="dialog-head">
+    <h2 id="connectTitle">Connect</h2>
+    <button type="button" class="btn small" id="connectClose" aria-label="Close dialog">Close</button>
+  </div>
+  <p class="sub">Run the connector on your Mac to get this ID. Anyone with the ID can read your usage numbers.</p>
+  <div class="cmd"><code>python3 connector/sync.py install</code><button type="button" class="btn small" id="copyConnectorCmd">Copy</button></div>
+  <form id="connectForm" novalidate>
+    <label class="field"><span>Gist ID or link</span>
+      <input id="connectInput" type="text" autocomplete="off" spellcheck="false" placeholder="Gist ID or link">
+    </label>
+    <p class="form-error" id="connectError" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button type="submit" class="btn primary" id="connectSubmit">Connect</button>
+    </div>
+  </form>
+  <div id="connectConnected" hidden>
+    <p class="sub" id="connectStatus"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="connectSyncNow">Sync now</button>
+      <button type="button" class="btn" id="connectPhone">Copy phone link</button>
+      <button type="button" class="btn" id="connectDisconnect">Disconnect</button>
+    </div>
+  </div>
+  <p class="sub" id="connectIosNote" hidden>If you add this page to your Home Screen, connect again inside the installed app.</p>
+</dialog>
+
+<dialog id="copyDialog" aria-labelledby="copyTitle">
+  <div class="dialog-head">
+    <h2 id="copyTitle">Copy JSON</h2>
+    <button type="button" class="btn small" id="copyClose" aria-label="Close dialog">Close</button>
+  </div>
+  <p class="sub">Automatic copy didn't work in this browser. Select the text below and copy it.</p>
+  <label class="field"><span>Dashboard JSON</span>
+    <textarea id="copyText" rows="10" readonly spellcheck="false"></textarea>
+  </label>
+  <div class="dialog-actions">
+    <button type="button" class="btn" id="copyClose2">Close</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toastText"></span>
+  <button type="button" class="btn small" id="toastAction" hidden>Undo</button>
+</div>
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- Constants ----------
+  var STORAGE_KEY = 'claude-token-dash:v1';
+  var CONNECT_KEY = 'claude-token-dash:connect';
+  var GIST_RE = /[0-9a-f]{20,40}/i;
+  var HOUR = 3600000;
+  var WINDOW_MS = 5 * HOUR;
+  var ACTIVE_MS = 30 * 60000;
+  var DEFAULT_HEALTHY = 150000;
+  var MAX_TIPS = 5;
+  var SPIKE_FACTOR = 2.5;
+  var STALE_FACTOR = 15000;
+
+  var COLORS = {
+    input: '#338ced', output: '#b6d5f8', accent: '#338ced', surface: '#151515',
+    grid: '#262626', muted: '#6b6b6b', secondary: '#9c9c9c', ink: '#efefef',
+    bg: '#0b0b0b', warn: '#fbb315', crit: '#dc3c3d', good: '#0aac23',
+    families: { Opus: '#338ced', Sonnet: '#9dc8f7', Haiku: '#1b64be', Fable: '#e3effd', Other: '#6b6b6b' }
+  };
+  var FAMILY_ORDER = ['Opus', 'Sonnet', 'Haiku', 'Fable', 'Other'];
+
+  // Prices in USD per million tokens: input, 5m cache write, cache read, output.
+  // Source: https://platform.claude.com/docs/en/about-claude/pricing, checked 2026-12-24.
+  // Haiku 5.5 uses its rate for prompts up to 100K tokens per request.
+  var PRICES = [
+    { key: 'fable-5-2', input: 8, cacheWrite: 10, cacheRead: 0.20, output: 40 },
+    { key: 'fable-5-1', input: 10, cacheWrite: 12.5, cacheRead: 0.25, output: 50 },
+    { key: 'fable-5', input: 10, cacheWrite: 12.5, cacheRead: 1, output: 50 },
+    { key: 'opus-5-6', input: 4, cacheWrite: 5, cacheRead: 0.20, output: 20 },
+    { key: 'opus-5-5', input: 4, cacheWrite: 5, cacheRead: 0.20, output: 20 },
+    { key: 'opus-5', input: 5, cacheWrite: 6.25, cacheRead: 0.50, output: 25 },
+    { key: 'opus-4-8', input: 5, cacheWrite: 6.25, cacheRead: 0.50, output: 25 },
+    { key: 'opus-4-7', input: 5, cacheWrite: 6.25, cacheRead: 0.50, output: 25 },
+    { key: 'opus-4-6', input: 5, cacheWrite: 6.25, cacheRead: 0.50, output: 25 },
+    { key: 'opus-4-5', input: 5, cacheWrite: 6.25, cacheRead: 0.50, output: 25 },
+    { key: 'opus-4-1', input: 15, cacheWrite: 18.75, cacheRead: 1.50, output: 75 },
+    { key: 'opus-4', input: 15, cacheWrite: 18.75, cacheRead: 1.50, output: 75 },
+    { key: 'sonnet-5-6', input: 2, cacheWrite: 2.5, cacheRead: 0.10, output: 10 },
+    { key: 'sonnet-5-5', input: 2, cacheWrite: 2.5, cacheRead: 0.10, output: 10 },
+    { key: 'sonnet-5', input: 2, cacheWrite: 2.5, cacheRead: 0.20, output: 10 },
+    { key: 'sonnet-4-6', input: 3, cacheWrite: 3.75, cacheRead: 0.30, output: 15 },
+    { key: 'sonnet-4-5', input: 3, cacheWrite: 3.75, cacheRead: 0.30, output: 15 },
+    { key: 'sonnet-4', input: 3, cacheWrite: 3.75, cacheRead: 0.30, output: 15 },
+    { key: 'haiku-5-5', input: 0.10, cacheWrite: 0.125, cacheRead: 0.01, output: 0.50 },
+    { key: 'haiku-4-5', input: 1, cacheWrite: 1.25, cacheRead: 0.10, output: 5 }
+  ].sort(function (a, b) { return b.key.length - a.key.length; });
+
+  // ---------- Small helpers ----------
+  function num(v) { return typeof v === 'number' && isFinite(v) ? v : 0; }
+  function numOr(v, d) { var n = typeof v === 'number' && isFinite(v) ? v : Number(v); return isFinite(n) ? n : d; }
+  function numOrNull(v) {
+    if (v === null || v === undefined || v === '') return null;
+    var n = typeof v === 'number' ? v : Number(v);
+    return isFinite(n) ? n : null;
+  }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function trimNum(s) { return String(s).replace(/\.0+$/, '').replace(/(\.\d*?)0+$/, '$1'); }
+  function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+
+  var WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function localDayKey(ms) {
+    var d = new Date(ms);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function parseDayKey(key) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ''));
+    if (!m) return NaN;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return NaN;
+    return d.getTime();
+  }
+  function localMidnight(ms) {
+    var d = new Date(ms);
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  }
+  function addLocalDays(ms, n) {
+    var d = new Date(ms);
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, d.getHours(), d.getMinutes(), d.getSeconds(), d.getMilliseconds()).getTime();
+  }
+  function parseTimeValue(v) {
+    if (v === null || v === undefined) return null;
+    if (typeof v === 'number') return isFinite(v) ? v : null;
+    if (typeof v !== 'string') return null;
+    var s = v.trim();
+    if (!s) return null;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+      var t = parseDayKey(s);
+      return isFinite(t) ? t : null;
+    }
+    var t2 = Date.parse(s);
+    return isFinite(t2) ? t2 : null;
+  }
+  function toLocalInput(ms) {
+    if (ms == null || !isFinite(ms)) return '';
+    var d = new Date(ms);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function fromLocalInput(str) {
+    if (!str) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(str);
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], m[6] ? +m[6] : 0, 0);
+    var t = d.getTime();
+    return isFinite(t) ? t : null;
+  }
+
+  function fmtCompact(n) {
+    n = Number(n) || 0;
+    var sign = n < 0 ? '-' : '';
+    n = Math.abs(n);
+    if (n < 1000) return sign + String(Math.round(n));
+    if (n < 100000) return sign + trimNum((n / 1000).toFixed(1)) + 'K';
+    if (n < 1e6) return sign + Math.round(n / 1000) + 'K';
+    if (n < 1e8) return sign + trimNum((n / 1e6).toFixed(2)) + 'M';
+    if (n < 1e9) return sign + trimNum((n / 1e6).toFixed(1)) + 'M';
+    return sign + trimNum((n / 1e9).toFixed(2)) + 'B';
+  }
+  function fmtInt(n) { return Math.round(Number(n) || 0).toLocaleString('en-US'); }
+  function fmtUsd(n) {
+    if (n == null || !isFinite(n)) return 'Not priced';
+    var abs = Math.abs(n);
+    if (abs > 0 && abs < 0.01) return '<$0.01';
+    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function fmtClock(ms) {
+    var d = new Date(ms);
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function fmtDayShort(ms) {
+    var d = new Date(ms);
+    return d.getDate() + ' ' + MONTHS[d.getMonth()];
+  }
+  function fmtDayShortKey(key) { var t = parseDayKey(key); return isFinite(t) ? fmtDayShort(t) : String(key || ''); }
+  function fmtDateTime(ms) {
+    var d = new Date(ms);
+    return d.getDate() + ' ' + MONTHS[d.getMonth()] + ', ' + fmtClock(ms);
+  }
+  function fmtWeekday(ms) { return WEEKDAYS[new Date(ms).getDay()]; }
+  function fmtHMS(ms) {
+    var sec = Math.max(0, Math.floor(ms / 1000));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+  }
+  function fmtDuration(min) {
+    if (min == null || !isFinite(min)) return 'Unknown';
+    if (min < 1) return 'Under 1 min';
+    if (min < 60) return Math.round(min) + ' min';
+    var h = Math.floor(min / 60), m = Math.round(min % 60);
+    if (m === 60) { h += 1; m = 0; }
+    return h + 'h' + (m ? ' ' + m + 'm' : '');
+  }
+
+  // Accepts "12k", "1.2M", "12,000". Empty is 0.
+  function parseTokenCount(str) {
+    if (typeof str === 'number') return isFinite(str) && str >= 0 ? str : NaN;
+    if (typeof str !== 'string') return NaN;
+    var s = str.trim();
+    if (!s) return 0;
+    s = s.replace(/[,_\s]/g, '');
+    var m = /^(\d+(?:\.\d+)?)([kmb])?$/i.exec(s);
+    if (!m) return NaN;
+    var mult = !m[2] ? 1 : (m[2].toLowerCase() === 'k' ? 1e3 : m[2].toLowerCase() === 'm' ? 1e6 : 1e9);
+    var val = Math.round(parseFloat(m[1]) * mult);
+    return isFinite(val) && val >= 0 ? val : NaN;
+  }
+
+  // ---------- Storage ----------
+  var storageFailed = false;
+
+  function defaultSettings() {
+    return { compact: false, cap5h: null, capWeek: null, healthyAvg: DEFAULT_HEALTHY, reset5h: null, resetWeek: null };
+  }
+  function normalizeSettings(raw) {
+    var out = defaultSettings();
+    if (!raw || typeof raw !== 'object') return out;
+    out.compact = !!raw.compact;
+    var c5 = numOrNull(raw.cap5h); out.cap5h = c5 != null && c5 > 0 ? c5 : null;
+    var cw = numOrNull(raw.capWeek); out.capWeek = cw != null && cw > 0 ? cw : null;
+    var h = numOrNull(raw.healthyAvg); out.healthyAvg = h != null && h > 0 ? h : DEFAULT_HEALTHY;
+    var r5 = numOrNull(raw.reset5h); out.reset5h = r5 != null ? r5 : null;
+    var rw = numOrNull(raw.resetWeek); out.resetWeek = rw != null ? rw : null;
+    return out;
+  }
+  function normalizeLive(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var savedAt = parseTimeValue(raw.savedAt);
+    if (savedAt == null) return null;
+    function part(p) {
+      if (!p || typeof p !== 'object') return null;
+      var pct = numOrNull(p.pct), ra = parseTimeValue(p.resetsAt);
+      if (pct == null || ra == null) return null;
+      return { pct: pct, resetsAt: ra };
+    }
+    return { savedAt: savedAt, fiveHour: part(raw.fiveHour), sevenDay: part(raw.sevenDay) };
+  }
+  function normalizeStoredRecord(r) {
+    if (!r || typeof r !== 'object') return null;
+    var kind = r.kind;
+    if (kind !== 'session' && kind !== 'block' && kind !== 'daily') return null;
+    var models = [];
+    if (Array.isArray(r.models)) {
+      r.models.forEach(function (m) {
+        if (!m || typeof m !== 'object') return;
+        models.push({
+          name: typeof m.name === 'string' ? m.name : 'Unknown',
+          input: Math.max(0, num(m.input)), output: Math.max(0, num(m.output)),
+          cacheWrite: Math.max(0, num(m.cacheWrite)), cacheRead: Math.max(0, num(m.cacheRead)),
+          cost: typeof m.cost === 'number' && isFinite(m.cost) && m.cost >= 0 ? m.cost : null
+        });
+      });
+    }
+    return {
+      id: typeof r.id === 'string' && r.id ? r.id : kind + ':' + Math.random().toString(36).slice(2),
+      kind: kind,
+      source: r.source === 'manual' ? 'manual' : (r.source === 'sync' ? 'sync' : 'ccusage'),
+      label: typeof r.label === 'string' ? r.label : '',
+      start: parseTimeValue(r.start),
+      end: parseTimeValue(r.end),
+      day: kind === 'daily' ? String(r.day || '') : null,
+      active: !!r.active,
+      input: Math.max(0, num(r.input)), output: Math.max(0, num(r.output)),
+      cacheWrite: Math.max(0, num(r.cacheWrite)), cacheRead: Math.max(0, num(r.cacheRead)),
+      cost: typeof r.cost === 'number' && isFinite(r.cost) && r.cost >= 0 ? r.cost : null,
+      models: models,
+      importedAt: numOr(parseTimeValue(r.importedAt), Date.now())
+    };
+  }
+  function loadState() {
+    var state = { version: 1, records: [], settings: defaultSettings(), sampleCleared: false, live: null };
+    var raw = null;
+    try {
+      raw = localStorage.getItem(STORAGE_KEY);
+    } catch (e) {
+      storageFailed = true;
+      return state;
+    }
+    if (!raw) return state;
+    try {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        if (Array.isArray(parsed.records)) {
+          state.records = parsed.records.map(normalizeStoredRecord).filter(Boolean);
+        }
+        state.settings = normalizeSettings(parsed.settings);
+        state.sampleCleared = !!parsed.sampleCleared;
+        state.live = normalizeLive(parsed.live);
+      }
+    } catch (e) { /* ignore corrupt stored state */ }
+    return state;
+  }
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        version: 1, records: state.records, settings: state.settings, sampleCleared: state.sampleCleared, live: state.live || null
+      }));
+      return true;
+    } catch (e) {
+      storageFailed = true;
+      updateStorageNotice();
+      return false;
+    }
+  }
+  function updateStorageNotice() {
+    var el = document.getElementById('storageNotice');
+    if (el) el.hidden = !storageFailed;
+  }
+
+  // ---------- Prices and models ----------
+  function normalizeModelName(name) {
+    return String(name || '').toLowerCase().replace(/\./g, '-');
+  }
+  function priceFor(name) {
+    if (!name) return null;
+    var n = normalizeModelName(name);
+    for (var i = 0; i < PRICES.length; i++) {
+      if (n.indexOf(PRICES[i].key) !== -1) return PRICES[i];
+    }
+    return null;
+  }
+  function costOf(input, output, cacheWrite, cacheRead, modelName) {
+    var p = priceFor(modelName);
+    if (!p) return null;
+    var v = (num(input) * p.input + num(output) * p.output + num(cacheWrite) * p.cacheWrite + num(cacheRead) * p.cacheRead) / 1e6;
+    return isFinite(v) ? v : null;
+  }
+  function displayModel(name) {
+    if (!name) return 'Unknown';
+    var p = priceFor(name);
+    if (!p) return String(name);
+    var parts = p.key.split('-');
+    var fam = parts[0].charAt(0).toUpperCase() + parts[0].slice(1);
+    return fam + (parts.length > 1 ? ' ' + parts.slice(1).join('.') : '');
+  }
+  function familyOf(name) {
+    var n = normalizeModelName(name);
+    if (!n) return 'Other';
+    if (n.indexOf('opus') !== -1) return 'Opus';
+    if (n.indexOf('sonnet') !== -1) return 'Sonnet';
+    if (n.indexOf('haiku') !== -1) return 'Haiku';
+    if (n.indexOf('fable') !== -1) return 'Fable';
+    return 'Other';
+  }
+
+  // ---------- Record helpers ----------
+  function recTokens(r) {
+    var input = num(r.input), output = num(r.output), cacheWrite = num(r.cacheWrite), cacheRead = num(r.cacheRead);
+    return { input: input, output: output, cacheWrite: cacheWrite, cacheRead: cacheRead, total: input + output + cacheWrite };
+  }
+  function modelCostValue(m) {
+    if (m.cost != null && typeof m.cost === 'number' && isFinite(m.cost)) return m.cost;
+    var t = num(m.input) + num(m.output) + num(m.cacheWrite) + num(m.cacheRead);
+    if (t === 0) return 0;
+    return costOf(m.input, m.output, m.cacheWrite, m.cacheRead, m.name);
+  }
+  function recordCost(r) {
+    if (r.cost != null && typeof r.cost === 'number' && isFinite(r.cost)) return r.cost;
+    var rec = recTokens(r);
+    var recTotal = rec.input + rec.output + rec.cacheWrite + rec.cacheRead;
+    if (recTotal === 0) return 0;
+    if (!Array.isArray(r.models) || !r.models.length) return null;
+    var sum = 0, modelTokens = 0, unknown = false;
+    for (var i = 0; i < r.models.length; i++) {
+      var m = r.models[i];
+      var mt = num(m.input) + num(m.output) + num(m.cacheWrite) + num(m.cacheRead);
+      modelTokens += mt;
+      var c = modelCostValue(m);
+      if (c == null) { if (mt > 0) unknown = true; } else sum += c;
+    }
+    if (unknown && modelTokens > 0) return null;
+    if (modelTokens === 0) {
+      return costOf(rec.input, rec.output, rec.cacheWrite, rec.cacheRead, r.models[0].name);
+    }
+    return sum;
+  }
+  function familyTokens(r) {
+    var out = {};
+    var rec = recTokens(r);
+    if (rec.total <= 0) return out;
+    if (Array.isArray(r.models) && r.models.length) {
+      var sum = 0;
+      for (var i = 0; i < r.models.length; i++) {
+        var m = r.models[i];
+        var t = num(m.input) + num(m.output) + num(m.cacheWrite);
+        if (t > 0) { var f = familyOf(m.name); out[f] = (out[f] || 0) + t; sum += t; }
+      }
+      if (sum > 0) return out;
+      var f0 = familyOf(r.models[0].name);
+      out[f0] = rec.total;
+      return out;
+    }
+    out.Other = rec.total;
+    return out;
+  }
+  function primaryModelName(r) {
+    if (Array.isArray(r.models) && r.models.length) {
+      if (r.models.length > 1) return 'Mixed';
+      return r.models[0].name || 'Unknown';
+    }
+    return 'Unknown';
+  }
+  function isSessionActive(r, now) {
+    if (!r || r.kind !== 'session') return false;
+    if (r.source === 'manual') return !!r.active;
+    var end = parseTimeValue(r.end);
+    if (end == null) return false;
+    return end <= now && (now - end) <= ACTIVE_MS;
+  }
+
+  // ---------- Import parsing ----------
+  function rowError(n, desc, message) {
+    return new Error('Row ' + n + (desc ? ' (' + desc + ')' : '') + ': ' + message);
+  }
+  function reqNumber(v, n, desc, field) {
+    if (v === undefined || v === null) return 0;
+    var x;
+    if (typeof v === 'number') x = v;
+    else if (typeof v === 'string' && v.trim() !== '') x = Number(v);
+    else x = NaN;
+    if (!isFinite(x) || x < 0) throw rowError(n, desc, field + ' must be a number of 0 or more.');
+    return x;
+  }
+  function optNumber(v, n, desc, field) {
+    if (v === undefined || v === null || v === '') return null;
+    var x = typeof v === 'number' ? v : Number(v);
+    if (!isFinite(x) || x < 0) throw rowError(n, desc, field + ' must be a number of 0 or more.');
+    return x;
+  }
+  function pickFirst(row, keys) {
+    for (var i = 0; i < keys.length; i++) {
+      if (row[keys[i]] !== undefined && row[keys[i]] !== null) return row[keys[i]];
+    }
+    return undefined;
+  }
+  function readTokenValues(row, n, desc) {
+    var src = pickFirst(row, ['inputTokens', 'input', 'outputTokens', 'output', 'cacheCreationTokens', 'cacheReadTokens']) === undefined && row.tokens && typeof row.tokens === 'object' && !Array.isArray(row.tokens) ? row.tokens : row;
+    var input = reqNumber(pickFirst(src, ['inputTokens', 'input']), n, desc, 'inputTokens');
+    var output = reqNumber(pickFirst(src, ['outputTokens', 'output']), n, desc, 'outputTokens');
+    var cw = reqNumber(pickFirst(src, ['cacheCreationTokens', 'cacheCreationInputTokens', 'cacheWrite']), n, desc, 'cacheCreationTokens');
+    var cr = reqNumber(pickFirst(src, ['cacheReadTokens', 'cacheReadInputTokens', 'cacheRead']), n, desc, 'cacheReadTokens');
+    return { input: input, output: output, cacheWrite: cw, cacheRead: cr, total: input + output + cw };
+  }
+  function parseBreakdowns(row, tokens, cost, n, desc) {
+    var models = [];
+    if (Array.isArray(row.modelBreakdowns) && row.modelBreakdowns.length) {
+      row.modelBreakdowns.forEach(function (b, bi) {
+        if (!b || typeof b !== 'object') return;
+        var bdesc = desc + ' modelBreakdowns[' + bi + ']';
+        var name = typeof b.modelName === 'string' && b.modelName ? b.modelName : (typeof b.model === 'string' && b.model ? b.model : 'Unknown');
+        var mi = reqNumber(b.inputTokens, n, bdesc, 'inputTokens');
+        var mo = reqNumber(b.outputTokens, n, bdesc, 'outputTokens');
+        var mcw = reqNumber(pickFirst(b, ['cacheCreationTokens', 'cacheCreationInputTokens']), n, bdesc, 'cacheCreationTokens');
+        var mcr = reqNumber(pickFirst(b, ['cacheReadTokens', 'cacheReadInputTokens']), n, bdesc, 'cacheReadTokens');
+        var mc = optNumber(b.cost, n, bdesc, 'cost');
+        models.push({ name: name, input: mi, output: mo, cacheWrite: mcw, cacheRead: mcr, cost: mc });
+      });
+    }
+    if (!models.length) {
+      var used = Array.isArray(row.modelsUsed) ? row.modelsUsed : (Array.isArray(row.models) ? row.models : null);
+      if (used && used.length) {
+        var names = used.filter(function (x) { return typeof x === 'string' && x; });
+        if (names.length === 1) {
+          models.push({ name: names[0], input: tokens.input, output: tokens.output, cacheWrite: tokens.cacheWrite, cacheRead: tokens.cacheRead, cost: cost != null ? cost : null });
+        } else if (names.length > 1) {
+          models.push({ name: 'Mixed', input: tokens.input, output: tokens.output, cacheWrite: tokens.cacheWrite, cacheRead: tokens.cacheRead, cost: cost != null ? cost : null });
+        }
+      } else if (typeof row.model === 'string' && row.model.trim()) {
+        models.push({ name: row.model.trim(), input: tokens.input, output: tokens.output, cacheWrite: tokens.cacheWrite, cacheRead: tokens.cacheRead, cost: cost != null ? cost : null });
+      }
+    }
+    return models;
+  }
+  function tokensFromModels(models) {
+    var t = { input: 0, output: 0, cacheWrite: 0, cacheRead: 0 };
+    models.forEach(function (m) { t.input += m.input; t.output += m.output; t.cacheWrite += m.cacheWrite; t.cacheRead += m.cacheRead; });
+    return t;
+  }
+
+  function parseDailyRow(row, idx, now) {
+    var n = idx + 1;
+    if (!row || typeof row !== 'object' || Array.isArray(row)) throw rowError(n, '', 'daily row is not an object.');
+    var day = null;
+    if (typeof row.period === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(row.period)) day = row.period;
+    else if (typeof row.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(row.date)) day = row.date;
+    if (!day) throw rowError(n, '', 'daily row needs a period or date like 2026-04-21.');
+    if (!isFinite(parseDayKey(day))) throw rowError(n, 'period ' + day, 'date is not a real calendar date.');
+    var desc = 'period ' + day;
+    var t = readTokenValues(row, n, desc);
+    var cost = optNumber(pickFirst(row, ['totalCost', 'cost']), n, desc, 'totalCost');
+    var models = parseBreakdowns(row, t, cost, n, desc);
+    if (t.total === 0 && models.length) {
+      var mt = tokensFromModels(models);
+      if (mt.input + mt.output + mt.cacheWrite > 0) {
+        t.input = mt.input; t.output = mt.output; t.cacheWrite = mt.cacheWrite; t.cacheRead = mt.cacheRead; t.total = mt.input + mt.output + mt.cacheWrite;
+      }
+    }
+    return {
+      id: 'ccusage:daily:' + day, kind: 'daily', source: 'ccusage', label: 'Daily total',
+      start: null, end: null, day: day, active: false,
+      input: t.input, output: t.output, cacheWrite: t.cacheWrite, cacheRead: t.cacheRead,
+      cost: cost, models: models, importedAt: now
+    };
+  }
+  function parseCcSessionRow(row, idx, now) {
+    var n = idx + 1;
+    if (!row || typeof row !== 'object' || Array.isArray(row)) throw rowError(n, '', 'session row is not an object.');
+    var sid = row.period != null ? String(row.period) : (row.sessionId != null ? String(row.sessionId) : 'row-' + n);
+    var desc = 'session ' + sid;
+    if (!sid) throw rowError(n, '', 'session row is missing its period or sessionId.');
+    var t = readTokenValues(row, n, desc);
+    var cost = optNumber(pickFirst(row, ['totalCost', 'cost']), n, desc, 'totalCost');
+    var models = parseBreakdowns(row, t, cost, n, desc);
+    if (t.total === 0 && models.length) {
+      var mt = tokensFromModels(models);
+      t.input = mt.input; t.output = mt.output; t.cacheWrite = mt.cacheWrite; t.cacheRead = mt.cacheRead;
+    }
+    var end = null;
+    if (row.metadata && typeof row.metadata === 'object') end = parseTimeValue(row.metadata.lastActivity);
+    if (end == null) end = parseTimeValue(row.lastActivity);
+    return {
+      id: 'ccusage:session:' + sid, kind: 'session', source: 'ccusage', label: sid,
+      start: null, end: end, day: null, active: false,
+      input: t.input, output: t.output, cacheWrite: t.cacheWrite, cacheRead: t.cacheRead,
+      cost: cost, models: models, importedAt: now
+    };
+  }
+  function parseClaudeSessionRow(row, idx, now) {
+    var n = idx + 1;
+    if (!row || typeof row !== 'object' || Array.isArray(row)) throw rowError(n, '', 'session row is not an object.');
+    var sid = row.sessionId != null ? String(row.sessionId) : 'row-' + n;
+    var desc = 'session ' + sid;
+    var t = readTokenValues(row, n, desc);
+    var cost = optNumber(pickFirst(row, ['totalCost', 'cost']), n, desc, 'totalCost');
+    var models = parseBreakdowns(row, t, cost, n, desc);
+    if (t.total === 0 && models.length) {
+      var mt = tokensFromModels(models);
+      t.input = mt.input; t.output = mt.output; t.cacheWrite = mt.cacheWrite; t.cacheRead = mt.cacheRead;
+    }
+    var start = parseTimeValue(row.firstActivity);
+    var end = parseTimeValue(row.lastActivity);
+    if (start != null && end != null && end < start) end = start;
+    var label = sid;
+    if (typeof row.projectPath === 'string' && row.projectPath.trim()) {
+      var bits = row.projectPath.replace(/[\\/]+$/, '').split(/[\\/]/);
+      label = bits[bits.length - 1] || sid;
+    }
+    return {
+      id: 'ccusage:session:' + sid, kind: 'session', source: 'ccusage', label: label,
+      start: start, end: end, day: null, active: false,
+      input: t.input, output: t.output, cacheWrite: t.cacheWrite, cacheRead: t.cacheRead,
+      cost: cost, models: models, importedAt: now
+    };
+  }
+  function parseBlockRow(row, idx, now, warnings) {
+    var n = idx + 1;
+    if (!row || typeof row !== 'object' || Array.isArray(row)) throw rowError(n, '', 'block row is not an object.');
+    var bid = row.id != null && row.id !== '' ? String(row.id) : '';
+    var desc = bid ? 'block ' + bid : '';
+    if (row.isGap) {
+      warnings.push('Skipped gap block' + (bid ? ' ' + bid : '') + '.');
+      return null;
+    }
+    var start = parseTimeValue(row.startTime);
+    if (start == null) throw rowError(n, desc, 'startTime is missing or not a valid time.');
+    var active = row.isActive != null ? !!row.isActive : !!row.active;
+    var end = parseTimeValue(row.actualEndTime);
+    if (end == null || (active && parseTimeValue(row.endTime) != null)) end = parseTimeValue(row.endTime);
+    if (end != null && end < start) throw rowError(n, desc, 'end time is before startTime.');
+    var tc = row.tokenCounts && typeof row.tokenCounts === 'object' ? row.tokenCounts : row;
+    var input = reqNumber(pickFirst(tc, ['inputTokens', 'input']), n, desc, 'tokenCounts.inputTokens');
+    var output = reqNumber(pickFirst(tc, ['outputTokens', 'output']), n, desc, 'tokenCounts.outputTokens');
+    var cw = reqNumber(pickFirst(tc, ['cacheCreationInputTokens', 'cacheCreationTokens', 'cacheWrite']), n, desc, 'tokenCounts.cacheCreationInputTokens');
+    var cr = reqNumber(pickFirst(tc, ['cacheReadInputTokens', 'cacheReadTokens', 'cacheRead']), n, desc, 'tokenCounts.cacheReadInputTokens');
+    var cost = optNumber(pickFirst(row, ['costUSD', 'totalCost', 'cost']), n, desc, 'costUSD');
+    var bt = { input: input, output: output, cacheWrite: cw, cacheRead: cr, total: input + output + cw };
+    var models = parseBreakdowns(row, bt, cost, n, desc);
+    if (!models.length) {
+      var names = [];
+      if (Array.isArray(row.models)) row.models.forEach(function (x) { if (typeof x === 'string' && x) names.push(x); });
+      else if (typeof row.model === 'string' && row.model) names.push(row.model);
+      var modelName = names.length > 1 ? 'Mixed' : (names[0] || 'Unknown');
+      models = [{ name: modelName, input: input, output: output, cacheWrite: cw, cacheRead: cr, cost: cost }];
+    }
+    return {
+      id: 'ccusage:block:' + (bid || String(start)), kind: 'block', source: 'ccusage', label: bid ? 'Block ' + bid : 'Block',
+      start: start, end: end, day: null, active: active,
+      input: input, output: output, cacheWrite: cw, cacheRead: cr,
+      cost: cost, models: models,
+      importedAt: now
+    };
+  }
+  function parseSimpleRow(row, idx, now) {
+    var n = idx + 1;
+    var desc = 'simple row ' + n;
+    var input = reqNumber(pickFirst(row, ['input', 'inputTokens']), n, desc, 'input');
+    var output = reqNumber(pickFirst(row, ['output', 'outputTokens']), n, desc, 'output');
+    var cw = reqNumber(pickFirst(row, ['cacheWrite', 'cacheCreationTokens']), n, desc, 'cacheWrite');
+    var cr = reqNumber(pickFirst(row, ['cacheRead', 'cacheReadTokens']), n, desc, 'cacheRead');
+    var cost = optNumber(pickFirst(row, ['cost', 'totalCost']), n, desc, 'cost');
+    var start = parseTimeValue(row.start);
+    var end = parseTimeValue(row.end);
+    var dur = null;
+    if (row.durationMinutes !== undefined && row.durationMinutes !== null && row.durationMinutes !== '') {
+      var d = Number(row.durationMinutes);
+      if (!isFinite(d) || d < 0) throw rowError(n, desc, 'durationMinutes must be a number of 0 or more.');
+      dur = d;
+    }
+    if (start == null && end != null && dur != null) start = end - dur * 60000;
+    if (start == null && end == null) {
+      end = now;
+      start = dur != null ? now - dur * 60000 : now;
+    }
+    if (start == null) start = end;
+    if (end == null) end = dur != null ? start + dur * 60000 : start;
+    if (end < start) throw rowError(n, desc, 'end is before start.');
+    var active = !!row.active;
+    var model = typeof row.model === 'string' && row.model.trim() ? row.model.trim() : 'Unknown';
+    var label = typeof row.label === 'string' && row.label.trim() ? row.label.trim() : 'Imported session';
+    var id = typeof row.id === 'string' && row.id ? 'import:' + row.id : 'simple:' + start + ':' + idx;
+    return {
+      id: id, kind: 'session', source: 'manual', label: label,
+      start: start, end: active ? null : end, day: null, active: active,
+      input: input, output: output, cacheWrite: cw, cacheRead: cr,
+      cost: cost, models: [{ name: model, input: input, output: output, cacheWrite: cw, cacheRead: cr, cost: cost }],
+      importedAt: now
+    };
+  }
+  function parseStoredRecord(r, idx, now) {
+    var n = idx + 1;
+    if (!r || typeof r !== 'object' || Array.isArray(r)) throw rowError(n, '', 'record is not an object.');
+    var kind = r.kind === 'session' || r.kind === 'block' || r.kind === 'daily' ? r.kind : null;
+    if (!kind) throw rowError(n, '', 'record kind must be session, block or daily.');
+    var desc = kind + (r.id ? ' ' + r.id : '');
+    var input = reqNumber(r.input, n, desc, 'input');
+    var output = reqNumber(r.output, n, desc, 'output');
+    var cw = reqNumber(r.cacheWrite, n, desc, 'cacheWrite');
+    var cr = reqNumber(r.cacheRead, n, desc, 'cacheRead');
+    var cost = optNumber(r.cost, n, desc, 'cost');
+    var day = kind === 'daily' ? String(r.day || '') : null;
+    if (kind === 'daily' && !isFinite(parseDayKey(day))) throw rowError(n, desc, 'daily record needs a day like 2026-04-21.');
+    var models = [];
+    if (r.models !== undefined) {
+      if (!Array.isArray(r.models)) throw rowError(n, desc, 'models must be an array.');
+      r.models.forEach(function (m, mi) {
+        if (!m || typeof m !== 'object') throw rowError(n, desc, 'models[' + mi + '] is not an object.');
+        models.push({
+          name: typeof m.name === 'string' ? m.name : 'Unknown',
+          input: reqNumber(m.input, n, desc, 'models[' + mi + '].input'),
+          output: reqNumber(m.output, n, desc, 'models[' + mi + '].output'),
+          cacheWrite: reqNumber(m.cacheWrite, n, desc, 'models[' + mi + '].cacheWrite'),
+          cacheRead: reqNumber(m.cacheRead, n, desc, 'models[' + mi + '].cacheRead'),
+          cost: optNumber(m.cost, n, desc, 'models[' + mi + '].cost')
+        });
+      });
+    }
+    var id = typeof r.id === 'string' && r.id ? r.id : kind + ':' + (day || String(parseTimeValue(r.start) || now)) + ':' + idx;
+    return {
+      id: id, kind: kind, source: r.source === 'manual' ? 'manual' : (r.source === 'sync' ? 'sync' : 'ccusage'),
+      label: typeof r.label === 'string' ? r.label : '',
+      start: parseTimeValue(r.start), end: parseTimeValue(r.end), day: day, active: !!r.active,
+      input: input, output: output, cacheWrite: cw, cacheRead: cr, cost: cost, models: models,
+      importedAt: typeof r.importedAt === 'number' && isFinite(r.importedAt) ? r.importedAt : now
+    };
+  }
+  function detectRowType(row) {
+    if (!row || typeof row !== 'object' || Array.isArray(row)) return null;
+    if ('isGap' in row || 'tokenCounts' in row || ('startTime' in row && 'endTime' in row)) return 'block';
+    if ('sessionId' in row || 'firstActivity' in row || ('projectPath' in row && 'lastActivity' in row)) return 'claudeSession';
+    if (typeof row.period === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(row.period)) return 'daily';
+    if (typeof row.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(row.date)) return 'daily';
+    if (typeof row.period === 'string' && row.period) return 'ccSession';
+    if (('inputTokens' in row || 'outputTokens' in row) && (row.metadata || 'session' === row.kind)) return 'ccSession';
+    if ('input' in row || 'output' in row || 'cacheWrite' in row || 'cacheRead' in row ||
+        'durationMinutes' in row || 'model' in row || 'start' in row || 'end' in row) return 'simple';
+    return null;
+  }
+  function parseImport(text, now) {
+    now = typeof now === 'number' ? now : Date.now();
+    if (typeof text !== 'string' || !text.trim()) throw new Error('Paste a JSON export to import.');
+    var data;
+    try { data = JSON.parse(text); } catch (e) {
+      throw new Error('That is not valid JSON. Check that the whole export was pasted.');
+    }
+    var records = [];
+    var warnings = [];
+    var settings = null;
+    if (Array.isArray(data)) {
+      data.forEach(function (row, i) {
+        var type = detectRowType(row);
+        if (!type) { warnings.push('Skipped row ' + (i + 1) + ': unknown row shape.'); return; }
+        if (type === 'block') { var b = parseBlockRow(row, i, now, warnings); if (b) records.push(b); }
+        else if (type === 'claudeSession') records.push(parseClaudeSessionRow(row, i, now));
+        else if (type === 'daily') records.push(parseDailyRow(row, i, now));
+        else if (type === 'ccSession') records.push(parseCcSessionRow(row, i, now));
+        else records.push(parseSimpleRow(row, i, now));
+      });
+    } else if (data && typeof data === 'object') {
+      var foundArray = false;
+      if (Array.isArray(data.daily)) {
+        foundArray = true;
+        data.daily.forEach(function (row, i) { records.push(parseDailyRow(row, i, now)); });
+      }
+      if (Array.isArray(data.session)) {
+        foundArray = true;
+        data.session.forEach(function (row, i) { records.push(parseCcSessionRow(row, i, now)); });
+      }
+      if (Array.isArray(data.sessions)) {
+        foundArray = true;
+        data.sessions.forEach(function (row, i) { records.push(parseClaudeSessionRow(row, i, now)); });
+      }
+      if (Array.isArray(data.blocks)) {
+        foundArray = true;
+        data.blocks.forEach(function (row, i) { var b = parseBlockRow(row, i, now, warnings); if (b) records.push(b); });
+      }
+      if (Array.isArray(data.records)) {
+        foundArray = true;
+        data.records.forEach(function (row, i) { records.push(parseStoredRecord(row, i, now)); });
+        settings = normalizeSettings(data.settings);
+        if (data.sample === true) warnings.push('This file was exported in sample mode.');
+      }
+      if (!foundArray) {
+        throw new Error('This JSON does not match a ccusage export or a dashboard export.');
+      }
+    } else {
+      throw new Error('This JSON does not match a ccusage export or a dashboard export.');
+    }
+    if (!records.length && !(data && typeof data === 'object' && (Array.isArray(data.records) || data.claudeTokenDashSync === 1))) {
+      throw new Error('No usage rows found in that JSON.');
+    }
+    return { records: records, warnings: warnings, settings: settings };
+  }
+  function mergeRecords(existing, incoming) {
+    var out = Array.isArray(existing) ? existing.slice() : [];
+    var idx = {};
+    out.forEach(function (r, i) { if (r && r.id != null) idx[r.id] = i; });
+    (Array.isArray(incoming) ? incoming : []).forEach(function (r) {
+      if (!r || r.id == null) return;
+      if (Object.prototype.hasOwnProperty.call(idx, r.id)) out[idx[r.id]] = r;
+      else { idx[r.id] = out.length; out.push(r); }
+    });
+    return out;
+  }
+  function previewSummary(parsed) {
+    var byKind = { daily: 0, session: 0, block: 0 };
+    var tokens = 0, minKey = null, maxKey = null;
+    parsed.records.forEach(function (r) {
+      if (byKind[r.kind] !== undefined) byKind[r.kind] += 1;
+      tokens += num(r.input) + num(r.output) + num(r.cacheWrite);
+      var key = r.kind === 'daily' ? r.day : localDayKey(r.start != null ? r.start : (r.end != null ? r.end : (r.importedAt || Date.now())));
+      if (key) {
+        if (!minKey || key < minKey) minKey = key;
+        if (!maxKey || key > maxKey) maxKey = key;
+      }
+    });
+    var parts = [];
+    ['daily', 'session', 'block'].forEach(function (k) {
+      if (byKind[k]) parts.push(byKind[k] + ' ' + k + ' row' + (byKind[k] === 1 ? '' : 's'));
+    });
+    var datePart = '';
+    if (minKey && maxKey) datePart = minKey === maxKey ? fmtDayShortKey(minKey) : fmtDayShortKey(minKey) + ' to ' + fmtDayShortKey(maxKey);
+    return parts.join(', ') + (datePart ? ', ' + datePart : '') + ', ' + fmtCompact(tokens) + ' tokens';
+  }
+
+  // ---------- CSV ----------
+  function csvEscape(value, isText) {
+    var s = value == null ? '' : String(value);
+    if (isText && /^[=+\-@]/.test(s)) s = "'" + s;
+    if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function exportState(records, settings, opts) {
+    opts = opts || {};
+    var obj = {
+      version: 1,
+      exportedAt: typeof opts.now === 'number' ? opts.now : Date.now(),
+      records: records || [],
+      settings: settings || defaultSettings(),
+      sampleCleared: !!opts.sampleCleared
+    };
+    if (opts.sample) obj.sample = true;
+    return obj;
+  }
+  function toCSV(records, options) {
+    options = options || {};
+    var sample = !!options.sample;
+    var header = ['id', 'kind', 'source', 'label', 'start', 'end', 'day', 'active', 'input', 'output', 'cacheWrite', 'cacheRead', 'cost', 'models', 'importedAt'];
+    if (sample) header.push('sample');
+    var lines = [header.join(',')];
+    (records || []).forEach(function (r) {
+      if (!r) return;
+      var models = Array.isArray(r.models) ? r.models.map(function (m) { return m && m.name ? m.name : ''; }).filter(Boolean).join('; ') : '';
+      var row = [
+        csvEscape(r.id, true), csvEscape(r.kind, true), csvEscape(r.source, true), csvEscape(r.label == null ? '' : r.label, true),
+        csvEscape(r.start == null ? '' : new Date(r.start).toISOString(), false),
+        csvEscape(r.end == null ? '' : new Date(r.end).toISOString(), false),
+        csvEscape(r.day == null ? '' : r.day, true),
+        csvEscape(r.active ? 'true' : 'false', false),
+        csvEscape(num(r.input), false), csvEscape(num(r.output), false), csvEscape(num(r.cacheWrite), false), csvEscape(num(r.cacheRead), false),
+        csvEscape(r.cost == null ? '' : r.cost, false), csvEscape(models, true),
+        csvEscape(r.importedAt == null ? '' : r.importedAt, false)
+      ];
+      if (sample) row.push('true');
+      lines.push(row.join(','));
+    });
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  // ---------- Metrics ----------
+  function spreadByDay(s, e) {
+    if (!(e > s)) return [{ dayKey: localDayKey(s), frac: 1 }];
+    var out = [], t = s, total = e - s, guard = 0;
+    while (t < e && guard < 400) {
+      guard++;
+      var d = new Date(t);
+      var next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime();
+      var segEnd = Math.min(e, next);
+      out.push({ dayKey: localDayKey(t), frac: (segEnd - t) / total });
+      t = segEnd;
+    }
+    return out;
+  }
+  function newAcc() {
+    return { input: 0, output: 0, cacheWrite: 0, cacheRead: 0, total: 0, cost: 0, costUnknown: false, sessions: 0, families: {} };
+  }
+  function addAccTokens(acc, tokens, cost, fams, frac) {
+    if (frac <= 0) return;
+    acc.input += tokens.input * frac;
+    acc.output += tokens.output * frac;
+    acc.cacheWrite += tokens.cacheWrite * frac;
+    acc.cacheRead += tokens.cacheRead * frac;
+    acc.total += tokens.total * frac;
+    if (cost == null) { if (tokens.total > 0) acc.costUnknown = true; }
+    else acc.cost += cost * frac;
+    if (fams) {
+      for (var k in fams) {
+        if (Object.prototype.hasOwnProperty.call(fams, k)) acc.families[k] = (acc.families[k] || 0) + fams[k] * frac;
+      }
+    }
+  }
+  function addAcc(acc, other) {
+    acc.input += other.input; acc.output += other.output; acc.cacheWrite += other.cacheWrite; acc.cacheRead += other.cacheRead;
+    acc.total += other.total; acc.cost += other.cost; acc.costUnknown = acc.costUnknown || other.costUnknown;
+    for (var k in other.families) {
+      if (Object.prototype.hasOwnProperty.call(other.families, k)) acc.families[k] = (acc.families[k] || 0) + other.families[k];
+    }
+    acc.sessions += other.sessions;
+  }
+  function pieceFraction(info, dayKey) {
+    var f = 0;
+    for (var i = 0; i < info.pieces.length; i++) if (info.pieces[i].dayKey === dayKey) f += info.pieces[i].frac;
+    return f;
+  }
+  function overlapFraction(s, e, wStart, wEnd) {
+    if (s == null) return 0;
+    if (e == null || e <= s) return (s >= wStart && s < wEnd) ? 1 : 0;
+    var a = Math.max(s, wStart), b = Math.min(e, wEnd);
+    if (b <= a) return 0;
+    return (b - a) / (e - s);
+  }
+
+  function buildSessionInfo(r, now) {
+    var rawStart = parseTimeValue(r.start);
+    var rawEnd = parseTimeValue(r.end);
+    var active = isSessionActive(r, now);
+    var effEnd = active ? now : rawEnd;
+    var pointTime = null;
+    if (rawStart != null && effEnd != null) {
+      if (effEnd <= rawStart) pointTime = rawStart;
+    } else if (rawStart != null) {
+      effEnd = rawStart;
+      pointTime = rawStart;
+    } else if (effEnd != null) {
+      pointTime = effEnd;
+    } else {
+      var imp = numOr(parseTimeValue(r.importedAt), now);
+      pointTime = imp;
+      effEnd = imp;
+    }
+    var pieces = pointTime != null ? [{ dayKey: localDayKey(pointTime), frac: 1 }] : spreadByDay(rawStart, effEnd);
+    var tokens = recTokens(r);
+    var cost = recordCost(r);
+    var fams = familyTokens(r);
+    var startDay = localDayKey(pointTime != null ? pointTime : rawStart);
+    return {
+      rec: r, active: active, rawStart: rawStart, effEnd: effEnd, pointTime: pointTime,
+      pieces: pieces, tokens: tokens, total: tokens.total, cost: cost, fams: fams,
+      startDay: startDay, importedAt: numOr(parseTimeValue(r.importedAt), 0)
+    };
+  }
+  function buildBlockInfo(r, now) {
+    var rawStart = parseTimeValue(r.start);
+    var rawEnd = parseTimeValue(r.end);
+    var active = !!r.active;
+    var s = rawStart;
+    var e = active ? now : (rawEnd != null ? rawEnd : rawStart);
+    var pointTime = null;
+    if (s != null && e != null) { if (e <= s) pointTime = s; }
+    else if (s == null && e != null) pointTime = e;
+    else if (s == null && e == null) pointTime = now;
+    var pieces = pointTime != null ? [{ dayKey: localDayKey(pointTime), frac: 1 }] : spreadByDay(s, e);
+    var tokens = recTokens(r);
+    return {
+      rec: r, active: active, start: rawStart, rawEnd: rawEnd, pieceStart: s != null ? s : pointTime,
+      pieceEnd: e != null ? e : pointTime, pointTime: pointTime, pieces: pieces,
+      tokens: tokens, total: tokens.total, cost: recordCost(r), fams: familyTokens(r),
+      importedAt: numOr(parseTimeValue(r.importedAt), 0)
+    };
+  }
+
+  function quotaStatus(pct) {
+    if (pct == null) return { key: 'none', label: '', color: COLORS.accent };
+    if (pct > 90) return { key: 'crit', label: 'Nearly out', color: COLORS.crit };
+    if (pct >= 75) return { key: 'warn', label: 'Getting close', color: COLORS.warn };
+    return { key: 'ok', label: '', color: COLORS.accent };
+  }
+
+  function computeMetrics(records, settings, now) {
+    now = typeof now === 'number' ? now : Date.now();
+    settings = settings || {};
+    records = Array.isArray(records) ? records : [];
+
+    var healthyAvg = numOr(settings.healthyAvg, DEFAULT_HEALTHY);
+    if (!(healthyAvg > 0)) healthyAvg = DEFAULT_HEALTHY;
+    var cap5h = numOrNull(settings.cap5h); if (cap5h != null && cap5h <= 0) cap5h = null;
+    var capWeek = numOrNull(settings.capWeek); if (capWeek != null && capWeek <= 0) capWeek = null;
+    var liveRaw = settings.live && typeof settings.live === 'object' ? settings.live : null;
+    var liveSavedAt = liveRaw ? parseTimeValue(liveRaw.savedAt) : null;
+    if (liveSavedAt == null) liveSavedAt = liveRaw ? now : null;
+    function livePart(name) {
+      if (!liveRaw) return null;
+      var p = liveRaw[name];
+      if (!p || typeof p !== 'object') return null;
+      var pct = numOrNull(p.pct), ra = parseTimeValue(p.resetsAt);
+      if (pct == null || ra == null || !(ra > now)) return null;
+      return { pct: pct, resetsAt: ra };
+    }
+    var live5 = livePart('fiveHour');
+    var live7 = livePart('sevenDay');
+
+    var sessions = [], blocks = [], dailies = [];
+    records.forEach(function (r) {
+      if (!r) return;
+      if (r.kind === 'session') sessions.push(r);
+      else if (r.kind === 'block') blocks.push(r);
+      else if (r.kind === 'daily') dailies.push(r);
+    });
+    var synced = records.some(function (r) { return !!r && r.source === 'sync'; });
+    if (synced) {
+      var syncDailyDays = {};
+      dailies.forEach(function (r) { if (r.source === 'sync' && r.day) syncDailyDays[r.day] = true; });
+      dailies = dailies.filter(function (r) { return r.source !== 'ccusage' || !syncDailyDays[r.day]; });
+      var cutoff30 = now - 30 * 24 * HOUR;
+      var keepPasted = function (r) {
+        if (r.source !== 'ccusage') return true;
+        var t = parseTimeValue(r.start);
+        if (t == null) t = parseTimeValue(r.end);
+        if (t == null) t = parseTimeValue(r.importedAt);
+        return t != null && t < cutoff30 && !syncDailyDays[localDayKey(t)];
+      };
+      sessions = sessions.filter(keepPasted);
+      blocks = blocks.filter(keepPasted);
+    }
+    var sessionInfos = sessions.map(function (r) { return buildSessionInfo(r, now); });
+    var blockInfos = blocks.map(function (r) { return buildBlockInfo(r, now); });
+
+    // Pre-compute usage per local day once.
+    var dayCache = {};
+    function computeDayUsage(dayKey) {
+      var daily = null;
+      for (var i = 0; i < dailies.length; i++) if (dailies[i].day === dayKey) daily = dailies[i];
+      var acc = newAcc();
+      if (daily) {
+        addAccTokens(acc, recTokens(daily), recordCost(daily), familyTokens(daily), 1);
+        var baseImp = numOr(parseTimeValue(daily.importedAt), 0);
+        sessionInfos.forEach(function (si) {
+          if (si.rec.source !== 'manual') return;
+          if (!synced && !(si.rawStart != null && si.rawStart > baseImp)) return;
+          var f = pieceFraction(si, dayKey);
+          if (f > 0) addAccTokens(acc, si.tokens, si.cost, si.fams, f);
+        });
+      } else {
+        var sacc = newAcc();
+        sessionInfos.forEach(function (si) {
+          if (synced && si.rec.source === 'manual') return;
+          var f = pieceFraction(si, dayKey);
+          if (f > 0) addAccTokens(sacc, si.tokens, si.cost, si.fams, f);
+        });
+        var bacc = newAcc();
+        blockInfos.forEach(function (bi) {
+          var f = pieceFraction(bi, dayKey);
+          if (f > 0) addAccTokens(bacc, bi.tokens, bi.cost, bi.fams, f);
+        });
+        var useBlocks = bacc.total > sacc.total;
+        acc = useBlocks ? bacc : sacc;
+        if (synced || useBlocks) {
+          var maxImp = 0;
+          blockInfos.forEach(function (bi) {
+            if (pieceFraction(bi, dayKey) > 0 && bi.importedAt > maxImp) maxImp = bi.importedAt;
+          });
+          sessionInfos.forEach(function (si) {
+            if (si.rec.source !== 'manual') return;
+            if (!synced && !(si.rawStart != null && si.rawStart > maxImp)) return;
+            var f = pieceFraction(si, dayKey);
+            if (f > 0) addAccTokens(acc, si.tokens, si.cost, si.fams, f);
+          });
+        }
+      }
+      acc.sessions = 0;
+      for (var j = 0; j < sessionInfos.length; j++) if (sessionInfos[j].startDay === dayKey) acc.sessions++;
+      return {
+        dayKey: dayKey, input: acc.input, output: acc.output, cacheWrite: acc.cacheWrite, cacheRead: acc.cacheRead,
+        total: acc.total, cost: acc.cost, costUnknown: acc.costUnknown, sessions: acc.sessions, families: acc.families
+      };
+    }
+    function getDayUsage(dayKey) {
+      if (!dayCache[dayKey]) dayCache[dayKey] = computeDayUsage(dayKey);
+      return dayCache[dayKey];
+    }
+
+    var todayKey = localDayKey(now);
+    var nowDate = new Date(now);
+    var yesterdayMs = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() - 1, 12, 0, 0, 0).getTime();
+    var yesterdayKey = localDayKey(yesterdayMs);
+
+    var days = [];
+    var last7Set = {};
+    for (var di = 6; di >= 0; di--) {
+      var dt = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() - di, 12, 0, 0, 0);
+      var key = localDayKey(dt);
+      var mid = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime();
+      last7Set[key] = true;
+      days.push({
+        key: key, date: mid, weekday: WEEKDAYS[dt.getDay()], label: dt.getDate() + ' ' + MONTHS[dt.getMonth()],
+        isToday: key === todayKey, usage: getDayUsage(key)
+      });
+    }
+    var last7Agg = { input: 0, output: 0, cacheWrite: 0, cacheRead: 0, total: 0, families: {} };
+    var last7Cost = 0, last7CostUnknown = false;
+    days.forEach(function (d) {
+      var u = d.usage;
+      last7Agg.input += u.input; last7Agg.output += u.output; last7Agg.cacheWrite += u.cacheWrite; last7Agg.cacheRead += u.cacheRead;
+      last7Agg.total += u.total; last7Cost += u.cost; if (u.costUnknown) last7CostUnknown = true;
+      for (var k in u.families) {
+        if (Object.prototype.hasOwnProperty.call(u.families, k)) last7Agg.families[k] = (last7Agg.families[k] || 0) + u.families[k];
+      }
+    });
+    var todayUsage = getDayUsage(todayKey);
+    var yesterdayUsage = getDayUsage(yesterdayKey);
+
+    // ----- 5-hour window -----
+    var reset5h = numOrNull(settings.reset5h);
+    var windowInfo;
+    if (live5) {
+      windowInfo = { state: 'open', start: live5.resetsAt - WINDOW_MS, end: live5.resetsAt, source: 'live' };
+    } else if (reset5h != null && reset5h > now) {
+      windowInfo = { state: 'open', start: reset5h - WINDOW_MS, end: reset5h, source: 'reset' };
+    } else {
+      var expiredReset = reset5h != null && reset5h <= now ? reset5h : null;
+      var bestBlock = null;
+      blockInfos.forEach(function (bi) {
+        if (!bi.active || bi.start == null) return;
+        var bEnd = bi.rawEnd != null ? bi.rawEnd : bi.start + WINDOW_MS;
+        if (bEnd > now && bi.start <= now) {
+          if (!bestBlock || bi.start > bestBlock.start) bestBlock = { start: bi.start, end: bEnd, source: 'block' };
+        }
+      });
+      if (bestBlock) {
+        windowInfo = { state: 'open', start: bestBlock.start, end: bestBlock.end, source: 'block' };
+      } else {
+        var list = [];
+        sessionInfos.forEach(function (si) {
+          var s, e;
+          if (si.rawStart != null) {
+            s = si.rawStart;
+            e = si.active ? now : (si.effEnd != null ? Math.max(si.effEnd, s) : s);
+          } else {
+            var pt = si.pointTime != null ? si.pointTime : numOr(si.rec.importedAt, now);
+            s = pt; e = pt;
+          }
+          if (s > now) return;
+          if (expiredReset != null) {
+            if (e <= expiredReset) return;
+            if (s < expiredReset) s = expiredReset;
+          }
+          list.push({ start: s, end: e });
+        });
+        list.sort(function (a, b) { return a.start - b.start || a.end - b.end; });
+        var winStart = null, winEnd = null;
+        for (var li = 0; li < list.length; li++) {
+          var s = list[li].start, e = list[li].end;
+          if (winStart === null) { winStart = s; winEnd = s + WINDOW_MS; }
+          if (s >= winEnd) { winStart = s; winEnd = s + WINDOW_MS; }
+          var guard = 0;
+          while (e > winEnd && guard < 50) { winStart = winEnd; winEnd = winStart + WINDOW_MS; guard++; }
+        }
+        if (winStart === null || winEnd <= now) windowInfo = { state: 'none', start: winStart, end: winEnd, source: 'computed' };
+        else windowInfo = { state: 'open', start: winStart, end: winEnd, source: 'computed' };
+      }
+    }
+
+    // Window usage: a matching active block is the base; otherwise sessions or blocks, whichever is larger.
+    var winAcc = newAcc();
+    if (windowInfo.state === 'open') {
+      var wStart = windowInfo.start, wEnd = windowInfo.end;
+      function sessRange(si) {
+        if (si.rawStart != null) {
+          return [si.rawStart, si.active ? now : (si.effEnd != null ? Math.max(si.effEnd, si.rawStart) : si.rawStart)];
+        }
+        var pt = si.pointTime != null ? si.pointTime : (si.effEnd != null ? si.effEnd : numOr(si.rec.importedAt, now));
+        return [pt, pt];
+      }
+      var saccWin = newAcc(), nonManualWin = newAcc();
+      sessionInfos.forEach(function (si) {
+        var rg = sessRange(si);
+        var f = overlapFraction(rg[0], rg[1], wStart, wEnd);
+        if (f > 0) {
+          addAccTokens(saccWin, si.tokens, si.cost, si.fams, f);
+          if (si.rec.source !== 'manual') addAccTokens(nonManualWin, si.tokens, si.cost, si.fams, f);
+        }
+      });
+      var blockAccWin = newAcc();
+      var maxBlockImp = 0, matchBlock = null;
+      blockInfos.forEach(function (bi) {
+        if (bi.active && bi.start != null) {
+          var bEnd = bi.rawEnd != null ? bi.rawEnd : bi.start + WINDOW_MS;
+          if (!matchBlock && Math.abs(bi.start - wStart) <= 60000 && Math.abs(bEnd - wEnd) <= 60000) matchBlock = bi;
+        }
+        var s = bi.pieceStart, e = bi.pieceEnd;
+        if (s == null) return;
+        if (e == null || e < s) e = s;
+        var f = overlapFraction(s, e, wStart, wEnd);
+        if (f > 0) {
+          addAccTokens(blockAccWin, bi.tokens, bi.cost, bi.fams, f);
+          if (bi.importedAt > maxBlockImp) maxBlockImp = bi.importedAt;
+        }
+      });
+      var usedBlock = false, winMaxImp = 0;
+      if (matchBlock) {
+        winAcc = newAcc();
+        var mf = overlapFraction(matchBlock.pieceStart, matchBlock.pieceEnd, wStart, wEnd);
+        if (!(mf > 0)) mf = 1;
+        addAccTokens(winAcc, matchBlock.tokens, matchBlock.cost, matchBlock.fams, mf);
+        usedBlock = true;
+        winMaxImp = matchBlock.importedAt;
+      } else if (synced) {
+        if (blockAccWin.total > nonManualWin.total) { winAcc = blockAccWin; usedBlock = true; winMaxImp = maxBlockImp; }
+        else winAcc = nonManualWin;
+      } else if (blockAccWin.total > saccWin.total) {
+        winAcc = blockAccWin;
+        usedBlock = true;
+        winMaxImp = maxBlockImp;
+      } else {
+        winAcc = saccWin;
+      }
+      if (synced) {
+        sessionInfos.forEach(function (si) {
+          if (si.rec.source !== 'manual') return;
+          var rg = sessRange(si);
+          var f = overlapFraction(rg[0], rg[1], wStart, wEnd);
+          if (f > 0) addAccTokens(winAcc, si.tokens, si.cost, si.fams, f);
+        });
+      } else if (usedBlock) {
+        sessionInfos.forEach(function (si) {
+          if (si.rec.source !== 'manual' || si.rawStart == null) return;
+          if (!(si.rawStart > winMaxImp)) return;
+          var rg = sessRange(si);
+          var f = overlapFraction(rg[0], rg[1], wStart, wEnd);
+          if (f > 0) addAccTokens(winAcc, si.tokens, si.cost, si.fams, f);
+        });
+      }
+    }
+    var winTokens = windowInfo.state === 'open' ? winAcc.total : 0;
+    var elapsedHours = windowInfo.state === 'open' ? (now - windowInfo.start) / HOUR : 0;
+    var burnRate = windowInfo.state === 'open' ? winTokens / Math.max(0.25, elapsedHours) : 0;
+    var pct5h;
+    if (live5) pct5h = live5.pct;
+    else if (cap5h != null && windowInfo.state === 'open') pct5h = (winTokens / cap5h) * 100;
+    else pct5h = cap5h != null ? 0 : null;
+    var status5h = quotaStatus(pct5h);
+
+    var runOut = null;
+    if (windowInfo.state === 'open' && live5) {
+      var liveBase = liveSavedAt != null ? Math.min(liveSavedAt, now) : now;
+      var liveOpenHours = Math.max(0.25, (liveBase - windowInfo.start) / HOUR);
+      var liveRate = live5.pct / liveOpenHours;
+      if (live5.pct >= 100) runOut = { state: 'over', at: liveBase, pctAtReset: live5.pct, live: true };
+      else if (!(liveRate > 0)) runOut = { state: 'no-burn', live: true };
+      else {
+        var liveTo100 = (100 - live5.pct) / liveRate;
+        var liveOutAt = liveBase + liveTo100 * HOUR;
+        if (liveOutAt >= windowInfo.end) {
+          var liveLeft = Math.max(0, (windowInfo.end - liveBase) / HOUR);
+          runOut = { state: 'resets-first', at: liveOutAt, pctAtReset: live5.pct + liveRate * liveLeft, live: true };
+        } else {
+          runOut = { state: 'runs-out', at: liveOutAt, minutes: liveTo100 * 60, live: true };
+        }
+      }
+    } else if (windowInfo.state === 'open' && cap5h != null) {
+      if (burnRate <= 0) runOut = { state: 'no-burn' };
+      else {
+        var remaining = cap5h - winTokens;
+        if (remaining <= 0) runOut = { state: 'over', at: now, pctAtReset: pct5h };
+        else {
+          var hoursToOut = remaining / burnRate;
+          var at = now + hoursToOut * HOUR;
+          if (at >= windowInfo.end) {
+            var hoursLeft = (windowInfo.end - now) / HOUR;
+            runOut = { state: 'resets-first', at: at, pctAtReset: ((winTokens + burnRate * hoursLeft) / cap5h) * 100 };
+          } else {
+            runOut = { state: 'runs-out', at: at, minutes: hoursToOut * 60 };
+          }
+        }
+      }
+    } else if (windowInfo.state === 'open' && cap5h == null) {
+      runOut = { state: 'no-cap' };
+    }
+
+    // ----- Weekly -----
+    var weekly = { at: null, start: null, assumed: true, tokens: 0, cost: 0, cap: capWeek, pct: null, status: quotaStatus(null), live: false };
+    (function () {
+      var anchor = numOrNull(settings.resetWeek);
+      var at, start;
+      var assumed = anchor == null;
+      if (live7) {
+        at = live7.resetsAt;
+        start = addLocalDays(at, -7);
+        assumed = false;
+      } else if (assumed) {
+        var d = new Date(now);
+        var daysSinceMon = (d.getDay() + 6) % 7;
+        var mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() - daysSinceMon, 0, 0, 0, 0).getTime();
+        if (mon <= now) mon = addLocalDays(mon, 7);
+        at = mon;
+        start = addLocalDays(at, -7);
+      } else {
+        at = anchor;
+        var g = 0;
+        while (at <= now && g < 2000) { at = addLocalDays(at, 7); g++; }
+        start = addLocalDays(at, -7);
+      }
+      var total = 0, cost = 0;
+      var cursor = localMidnight(start);
+      var todayMid = localMidnight(now);
+      var g2 = 0;
+      while (cursor <= todayMid && g2 < 40) {
+        var u = getDayUsage(localDayKey(cursor));
+        total += u.total; cost += u.cost;
+        cursor = addLocalDays(cursor, 1);
+        g2++;
+      }
+      weekly.at = at; weekly.start = start; weekly.assumed = assumed; weekly.tokens = total; weekly.cost = cost;
+      weekly.pct = live7 ? live7.pct : (capWeek != null ? (total / capWeek) * 100 : null);
+      weekly.status = quotaStatus(weekly.pct);
+      weekly.live = !!live7;
+    })();
+
+    // ----- Sessions -----
+    var todaySessions = 0, last7Sessions = 0;
+    var last7SessionInfos = [];
+    sessionInfos.forEach(function (si) {
+      if (si.startDay === todayKey) todaySessions++;
+      if (last7Set[si.startDay]) { last7Sessions++; last7SessionInfos.push(si); }
+    });
+    var activeNow = sessionInfos.filter(function (si) { return si.active; }).length;
+
+    var avgSession = null, sessionTokenSum = 0;
+    last7SessionInfos.forEach(function (si) { sessionTokenSum += si.total; });
+    if (last7Sessions > 0) avgSession = sessionTokenSum / last7Sessions;
+
+    var unpricedSessions = 0, unpricedAll = 0;
+    sessionInfos.forEach(function (si) {
+      if (si.cost == null && si.total > 0) { unpricedAll++; if (last7Set[si.startDay]) unpricedSessions++; }
+    });
+
+    // ----- Model split (last 7 days) -----
+    var famTotals = {};
+    var famTotalTokens = 0;
+    for (var fk in last7Agg.families) {
+      if (Object.prototype.hasOwnProperty.call(last7Agg.families, fk)) {
+        var fv = last7Agg.families[fk];
+        if (fv > 0) { famTotals[fk] = (famTotals[fk] || 0) + fv; famTotalTokens += fv; }
+      }
+    }
+    var modelSplit = Object.keys(famTotals).map(function (f) {
+      return { family: f, tokens: famTotals[f], pct: famTotalTokens > 0 ? (famTotals[f] / famTotalTokens) * 100 : 0 };
+    }).sort(function (a, b) { return b.tokens - a.tokens || FAMILY_ORDER.indexOf(a.family) - FAMILY_ORDER.indexOf(b.family); });
+
+    // ----- Scatter -----
+    var points = [];
+    var excluded = 0;
+    last7SessionInfos.forEach(function (si) {
+      if (si.rawStart == null) { excluded++; return; }
+      var e = si.active ? now : (si.effEnd != null ? si.effEnd : si.rawStart);
+      var minutes = Math.max(0, (e - si.rawStart) / 60000);
+      points.push({
+        id: si.rec.id, label: si.rec.label || '', model: displayModel(primaryModelName(si.rec)),
+        start: si.rawStart, minutes: minutes, y: si.total, total: si.total, tokens: si.tokens, cost: si.cost,
+        active: si.active, outlier: false
+      });
+    });
+    points.sort(function (a, b) { return a.minutes - b.minutes || a.y - b.y; });
+    var ys = points.map(function (p) { return p.y; }).sort(function (a, b) { return a - b; });
+    var median = 0;
+    if (ys.length) {
+      if (ys.length % 2) median = ys[(ys.length - 1) / 2];
+      else median = (ys[ys.length / 2 - 1] + ys[ys.length / 2]) / 2;
+    }
+    var threshold = SPIKE_FACTOR * median;
+    var outliers = [];
+    if (points.length >= 4) {
+      points.forEach(function (p) {
+        if (p.y > threshold) { p.outlier = true; p.multiple = median > 0 ? p.y / median : null; outliers.push(p); }
+      });
+    }
+    outliers.sort(function (a, b) { return b.y - a.y; });
+
+    // ----- Small premium-model sessions (Opus / Fable under 15K) -----
+    var smallPremium = { count: 0, tokens: 0, actual: 0, haiku: 0, label: '', families: {} };
+    last7SessionInfos.forEach(function (si) {
+      var fam = familyOf(primaryModelName(si.rec));
+      if (fam !== 'Opus' && fam !== 'Fable') return;
+      if (si.total >= STALE_FACTOR) return;
+      var actual = si.cost;
+      if (actual == null) {
+        actual = costOf(si.tokens.input, si.tokens.output, si.tokens.cacheWrite, si.tokens.cacheRead, primaryModelName(si.rec));
+      }
+      if (actual == null) return;
+      var haiku = costOf(si.tokens.input, si.tokens.output, si.tokens.cacheWrite, si.tokens.cacheRead, 'haiku-5-5');
+      if (haiku == null) return;
+      smallPremium.count++;
+      smallPremium.tokens += si.total;
+      smallPremium.actual += actual;
+      smallPremium.haiku += haiku;
+      smallPremium.families[fam] = true;
+    });
+    if (smallPremium.count > 0) {
+      var famsUsed = Object.keys(smallPremium.families).sort();
+      smallPremium.label = famsUsed.length > 1 ? 'Opus and Fable' : famsUsed[0];
+    }
+
+    var window = {
+      state: windowInfo.state, start: windowInfo.start, end: windowInfo.end, source: windowInfo.source,
+      live: !!live5, liveSavedAt: liveSavedAt, livePct: live5 ? live5.pct : null,
+      tokens: winTokens, input: windowInfo.state === 'open' ? winAcc.input : 0, output: windowInfo.state === 'open' ? winAcc.output : 0,
+      cacheWrite: windowInfo.state === 'open' ? winAcc.cacheWrite : 0, cacheRead: windowInfo.state === 'open' ? winAcc.cacheRead : 0,
+      cost: windowInfo.state === 'open' ? winAcc.cost : 0,
+      elapsedHours: elapsedHours, burnRate: burnRate, cap: cap5h, pct: pct5h, status: status5h
+    };
+
+    var hasSessions = sessions.length > 0;
+    var hasDailyOrBlock = dailies.length > 0 || blocks.length > 0;
+
+    var m = {
+      now: now, todayKey: todayKey, yesterdayKey: yesterdayKey,
+      days: days, last7Agg: last7Agg, today: todayUsage, yesterday: yesterdayUsage,
+      todayCost: todayUsage.cost, yesterdayCost: yesterdayUsage.cost,
+      last7Cost: last7Cost, last7CostUnknown: last7CostUnknown,
+      last7CostKnown: !last7CostUnknown,
+      window: window, weekly: weekly,
+      live: { active5: !!live5, active7: !!live7, savedAt: liveSavedAt, pct5h: live5 ? live5.pct : null, pct7: live7 ? live7.pct : null },
+      caps: { cap5h: cap5h, capWeek: capWeek, healthyAvg: healthyAvg },
+      pct5h: pct5h, pctWeek: weekly.pct, status5h: status5h, statusWeek: weekly.status,
+      runOut: runOut,
+      sessions: { today: todaySessions, last7: last7Sessions, activeNow: activeNow, total: sessions.length },
+      avgSession: avgSession, median: median, healthyAvg: healthyAvg,
+      modelSplit: modelSplit, modelTotal: famTotalTokens,
+      scatter: { points: points, median: median, threshold: threshold, excluded: excluded, outliers: outliers },
+      smallPremium: smallPremium,
+      unpricedSessions: unpricedSessions, unpricedAll: unpricedAll,
+      hasSessions: hasSessions, hasDailyOrBlock: hasDailyOrBlock,
+      recordCounts: { sessions: sessions.length, blocks: blocks.length, daily: dailies.length },
+      sessionInfos: sessionInfos
+    };
+    return m;
+  }
+
+  // ---------- Tips ----------
+  function buildTips(m) {
+    var tips = [];
+    var l7 = m.last7Agg;
+    var sessionCount = m.sessions.last7;
+    if (sessionCount < 3) {
+      var lowBody = sessionCount === 0
+        ? 'No sessions in the last 7 days yet. Log or import a few, then these tips will compare your sessions against your own average.'
+        : 'Only ' + plural(sessionCount, 'session') + ' in the last 7 days. Log or import a few more, then these tips will compare your sessions against your own average.';
+      return [{
+        id: 'lowdata', severity: 'info', title: 'Not enough data yet', body: lowBody
+      }];
+    }
+    if (m.avgSession != null && m.avgSession > m.healthyAvg) {
+      tips.push({
+        id: 'avg', severity: 'warn', title: 'Sessions are getting heavy',
+        body: 'Sessions in the last 7 days average ' + fmtCompact(m.avgSession) + ' tokens, above the ' + fmtCompact(m.healthyAvg) + ' healthy average. Start a new chat for each new task, and use /clear or /compact to drop context you no longer need.'
+      });
+    }
+    var numer = l7.input + l7.cacheWrite;
+    var denom = l7.output;
+    if (numer > 0 && (denom <= 0 || numer / denom > 8)) {
+      var ratioText = denom > 0 ? (numer / denom).toFixed(1) + 'x' : 'far above';
+      tips.push({
+        id: 'ratio', severity: 'warn', title: 'Trim pasted input',
+        body: 'Input plus cache writes are ' + ratioText + ' output in the last 7 days (' + fmtCompact(numer) + ' vs ' + fmtCompact(denom) + '). Trim pasted files, point at specific files or line ranges, and rely on caching for repeated context.'
+      });
+    }
+    var allInput = l7.input + l7.cacheWrite + l7.cacheRead;
+    if (l7.cacheRead + l7.cacheWrite > 0 && allInput > 0) {
+      var share = l7.cacheRead / allInput;
+      if (share < 0.60) {
+        tips.push({
+          id: 'cache', severity: 'info', title: 'Keep sessions going',
+          body: 'Cached reads are ' + Math.round(share * 100) + '% of all input in the last 7 days (' + fmtCompact(l7.cacheRead) + ' of ' + fmtCompact(allInput) + '). Stay in one session for the length of a task instead of restarting mid-task; the cache expires after minutes of idling.'
+        });
+      }
+    }
+    if (m.scatter.outliers.length > 0 && m.scatter.median > 0) {
+      var big = m.scatter.outliers[0];
+      var mult = big.y / m.scatter.median;
+      tips.push({
+        id: 'spike', severity: 'warn', title: 'One session was unusually large',
+        body: (big.label || 'A session') + ' on ' + fmtDayShort(big.start) + ' used ' + fmtCompact(big.y) + ' tokens, ' + mult.toFixed(1) + 'x the ' + fmtCompact(m.scatter.median) + ' median across ' + plural(m.scatter.points.length, 'session') + ' in the last 7 days.'
+      });
+    }
+    var sp = m.smallPremium;
+    if (sp && sp.count >= 3) {
+      tips.push({
+        id: 'small-premium', severity: 'info', title: 'Small ' + sp.label + ' sessions add up',
+        body: plural(sp.count, sp.label + ' session') + ' in the last 7 days used under 15K tokens each (' + fmtCompact(sp.tokens) + ' total). They cost about ' + fmtUsd(sp.actual) + ' at current rates; the same tokens on Haiku 5.5 would cost about ' + fmtUsd(sp.haiku) + '.'
+      });
+    }
+    var ro = m.runOut;
+    if (m.window.state === 'open' && ro && (m.caps.cap5h != null || ro.live) && (ro.live || m.window.burnRate > 0)) {
+      var liveRateText = m.window.livePct != null && ro.live ? Math.round(m.window.livePct) + '% used' : fmtCompact(m.window.burnRate) + ' tokens/hour';
+      if (ro.state === 'runs-out') {
+        tips.push({
+          id: 'runout', severity: 'warn', title: 'On track to hit the 5-hour limit',
+          body: 'At ' + liveRateText + ', the 5-hour limit runs out around ' + fmtClock(ro.at) + ', before the window resets at ' + fmtClock(m.window.end) + '.'
+        });
+      } else if (ro.state === 'resets-first') {
+        tips.push({
+          id: 'runout', severity: 'info', title: 'Window resets before the limit',
+          body: 'At ' + liveRateText + ', the 5-hour window resets first at ' + fmtClock(m.window.end) + ' with about ' + Math.round(ro.pctAtReset) + '% used.'
+        });
+      } else if (ro.state === 'over') {
+        tips.push({
+          id: 'runout', severity: 'warn', title: 'Over the 5-hour limit',
+          body: ro.live ? 'This window is at ' + Math.round(m.window.livePct) + '% on Claude\'s usage screen.' : ('This window is ' + fmtCompact(m.window.tokens - m.caps.cap5h) + ' tokens over the 5-hour limit (' + Math.round(m.window.pct) + '% used) at ' + fmtCompact(m.window.burnRate) + ' tokens/hour.')
+        });
+      }
+    }
+    if (!tips.length) {
+      var avg = m.avgSession == null ? 0 : m.avgSession;
+      var bits = [plural(sessionCount, 'session') + ' in the last 7 days average ' + fmtCompact(avg) + ' tokens, under the ' + fmtCompact(m.healthyAvg) + ' healthy average'];
+      if (allInput > 0 && l7.cacheRead > 0) bits.push('cached reads cover ' + Math.round((l7.cacheRead / allInput) * 100) + '% of input');
+      if (m.scatter.points.length >= 4) bits.push('no session is more than 2.5x the ' + fmtCompact(m.scatter.median) + ' median');
+      tips.push({ id: 'good', severity: 'good', title: 'Usage looks healthy', body: bits.join(', and ') + '.' });
+    }
+    var order = { warn: 0, info: 1, good: 2 };
+    tips.sort(function (a, b) { return order[a.severity] - order[b.severity]; });
+    return tips.slice(0, MAX_TIPS);
+  }
+
+  // ---------- Sample data ----------
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function makeSampleRecords(now) {
+    var rand = mulberry32(0x51A3D0);
+    var records = [];
+    var OPUS = { name: 'claude-opus-5-6' }, SONNET = { name: 'claude-sonnet-5-6' }, HAIKU = { name: 'claude-haiku-5-5' };
+    var labels = ['Refactor auth module', 'Fix flaky tests', 'Draft release notes', 'Add pagination to search', 'Debug webhook retries', 'Write migration guide', 'Tidy settings page', 'Investigate memory leak', 'Review PR feedback', 'Update onboarding docs', 'Polish error states', 'Rename config flags', 'Speed up dashboard query', 'Add export button', 'Fix timezone bug', 'Cache image uploads', 'Write unit tests', 'Tune request queue', 'Clean up routes', 'Check bundle size', 'Prototype dark mode', 'Audit dependencies'];
+    var shortLabels = ['Check log output', 'Rename one variable', 'Fix lint warning', 'Answer quick question'];
+    var idx = 1;
+    function push(startMs, endMs, active, model, tokens, label) {
+      records.push({
+        id: 'sample:' + (idx++), kind: 'session', source: active ? 'manual' : 'ccusage',
+        label: label, start: startMs, end: active ? null : endMs, day: null, active: active,
+        input: tokens.input, output: tokens.output, cacheWrite: tokens.cacheWrite, cacheRead: tokens.cacheRead, cost: null,
+        models: [{ name: model.name, input: tokens.input, output: tokens.output, cacheWrite: tokens.cacheWrite, cacheRead: tokens.cacheRead, cost: null }],
+        importedAt: now
+      });
+    }
+    function splitTokens(total) {
+      var output = Math.round(total * (0.10 + rand() * 0.08));
+      var input = Math.round((total - output) * (0.38 + rand() * 0.14));
+      var cacheWrite = total - output - input;
+      var cacheRead = Math.round(input * (5 + rand() * 8));
+      return { input: input, output: output, cacheWrite: cacheWrite, cacheRead: cacheRead };
+    }
+    function makeTokens(lo, hi) { return splitTokens(Math.round(lo + rand() * (hi - lo))); }
+    var d0 = new Date(now);
+    function localAt(dayOffset, hour, minute) {
+      return new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + dayOffset, hour, minute, 0, 0).getTime();
+    }
+    var dayOffsets = [-6, -5, -4, -3, -2, -1];
+    var modelList = [];
+    for (var i = 0; i < 12; i++) modelList.push(OPUS);
+    for (var i2 = 0; i2 < 7; i2++) modelList.push(SONNET);
+    for (var i3 = 0; i3 < 3; i3++) modelList.push(HAIKU);
+    for (var sh = modelList.length - 1; sh > 0; sh--) {
+      var rr = Math.floor(rand() * (sh + 1));
+      var tmp = modelList[sh]; modelList[sh] = modelList[rr]; modelList[rr] = tmp;
+    }
+    var slot = 0;
+    var spikeSlotA = 5, spikeSlotB = 18;
+    for (var j = 0; j < 24; j++) {
+      var dayOff = dayOffsets[Math.floor(j / 4)];
+      var hour = 8 + Math.floor(rand() * 14);
+      var minute = Math.floor(rand() * 60);
+      var start = localAt(dayOff, hour, minute);
+      var durMin = 8 + Math.floor(rand() * 47);
+      var end = start + durMin * 60000;
+      var model, toks, label;
+      if (j === spikeSlotA) {
+        model = SONNET;
+        toks = splitTokens(380000);
+        label = 'Migrate database schema';
+        end = start + 74 * 60000;
+      } else if (j === spikeSlotB) {
+        model = OPUS;
+        toks = splitTokens(520000);
+        label = 'Rewrite search indexer';
+        end = start + 96 * 60000;
+      } else {
+        model = modelList[slot++];
+        toks = makeTokens(40000, 140000);
+        label = labels[(j + dayOff * 3 + 100) % labels.length];
+      }
+      if (end > localAt(dayOff, 23, 50)) end = localAt(dayOff, 23, 50);
+      push(start, end, false, model, toks, label);
+    }
+    var shortDays = [-4, -3, -2, -1];
+    for (var sd = 0; sd < shortDays.length; sd++) {
+      var shStart = localAt(shortDays[sd], 9 + Math.floor(rand() * 13), Math.floor(rand() * 60));
+      var shDur = 2 + Math.floor(rand() * 5);
+      push(shStart, shStart + shDur * 60000, false, OPUS, makeTokens(5000, 13000), shortLabels[sd]);
+    }
+    var winOffsets = [
+      { agoMin: 236, durMin: 32, model: OPUS, label: 'Add retry backoff' },
+      { agoMin: 152, durMin: 38, model: SONNET, label: 'Review API changes' },
+      { agoMin: 78, durMin: 24, model: HAIKU, label: 'Summarize meeting notes' }
+    ];
+    for (var k = 0; k < winOffsets.length; k++) {
+      var w = winOffsets[k];
+      var st = now - w.agoMin * 60000;
+      var en = Math.min(st + w.durMin * 60000, now - 25 * 60000);
+      push(st, en, false, w.model, makeTokens(45000, 110000), w.label);
+    }
+    push(now - 34 * 60000, null, true, SONNET, makeTokens(25000, 45000), 'Fix build scripts');
+    return records;
+  }
+  function sampleCapsFor(records, settings, now) {
+    var base = computeMetrics(records, { cap5h: null, capWeek: null, healthyAvg: settings.healthyAvg, reset5h: settings.reset5h, resetWeek: settings.resetWeek }, now);
+    var winTok = base.window.tokens;
+    var weekTok = base.weekly.tokens;
+    var cap5h = winTok > 0 ? Math.max(1000, Math.round((winTok / 0.68) / 1000) * 1000) : 1000000;
+    var capWeek = weekTok > 0 ? Math.max(1000, Math.round((weekTok / 0.47) / 1000) * 1000) : 5000000;
+    return { cap5h: cap5h, capWeek: capWeek };
+  }
+
+  // ---------- DOM helpers ----------
+  function $(id) { return document.getElementById(id); }
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  function svgEl(name, attrs) {
+    var el = document.createElementNS(SVG_NS, name);
+    if (attrs) for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  function svgText(x, y, text, attrs) {
+    var el = svgEl('text', attrs || {});
+    el.setAttribute('x', x);
+    el.setAttribute('y', y);
+    el.textContent = text;
+    return el;
+  }
+  function el(tag, className, text) {
+    var e = document.createElement(tag);
+    if (className) e.className = className;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // ---------- App state ----------
+  var state = loadState();
+  var sampleMode = false;
+  var sampleRecords = null;
+  var sampleCaps = null;
+  var lastMetrics = null;
+  var lastRender = 0;
+  var showAllSessions = false;
+  var viewState = { days: 'chart', donut: 'chart', scatter: 'chart' };
+  var editingId = null;
+  var pasteParsed = null;
+  var toastTimer = null;
+  var pendingUndo = null;
+  var connectCfg = loadConnectCfg();
+  var syncing = false;
+  var syncStatus = 'idle';
+  var syncError = '';
+
+  function ensureRealMode() {
+    if (!sampleMode) return false;
+    state.records = [];
+    state.sampleCleared = true;
+    sampleMode = false;
+    sampleRecords = null;
+    sampleCaps = null;
+    return true;
+  }
+
+  // ---------- Connect (live gist sync) ----------
+  function loadConnectCfg() {
+    try {
+      var raw = localStorage.getItem(CONNECT_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object' || typeof o.gistId !== 'string' || !/^[0-9a-f]{20,40}$/i.test(o.gistId)) return null;
+      return { gistId: o.gistId.toLowerCase(), lastSyncAt: typeof o.lastSyncAt === 'number' && isFinite(o.lastSyncAt) ? o.lastSyncAt : null };
+    } catch (e) { return null; }
+  }
+  function saveConnectCfg() {
+    try {
+      if (!connectCfg) localStorage.removeItem(CONNECT_KEY);
+      else localStorage.setItem(CONNECT_KEY, JSON.stringify({ gistId: connectCfg.gistId, lastSyncAt: connectCfg.lastSyncAt }));
+    } catch (e) { storageFailed = true; updateStorageNotice(); }
+  }
+  function syncErr(msg) { var e = new Error(msg); e.userMessage = msg; return e; }
+  function parseLiveLimits(lim, now) {
+    if (!lim || typeof lim !== 'object') return null;
+    var savedAt = parseTimeValue(lim.savedAt);
+    if (savedAt == null) savedAt = now;
+    function one(o) {
+      if (!o || typeof o !== 'object') return null;
+      var pct = numOrNull(o.usedPercentage);
+      if (pct == null) pct = numOrNull(o.pct);
+      var ra = parseTimeValue(o.resetsAt);
+      if (pct == null || ra == null) return null;
+      return { pct: pct, resetsAt: ra };
+    }
+    return { savedAt: savedAt, fiveHour: one(lim.fiveHour), sevenDay: one(lim.sevenDay) };
+  }
+  function fetchGistContent(gistId) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 15000);
+    var opts = { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctrl.signal };
+    function netErr(err) {
+      if (navigator.onLine === false) return syncErr('You are offline. Showing the last data.');
+      if (err && err.name === 'AbortError') return syncErr('GitHub took too long to respond. Trying again later.');
+      return syncErr('Could not reach GitHub. Showing the last data.');
+    }
+    return fetch('https://api.github.com/gists/' + encodeURIComponent(gistId), opts).then(function (res) {
+      if (res.status === 404) throw syncErr('That gist was not found');
+      if (res.status === 403 || res.status === 429) throw syncErr('GitHub is limiting requests. Trying again later');
+      if (!res.ok) throw syncErr('GitHub returned an error (' + res.status + '). Trying again later.');
+      return res.json();
+    }, function (err) { throw netErr(err); }).then(function (data) {
+      var file = data && data.files ? data.files['claude-usage.json'] : null;
+      if (!file) throw syncErr('The gist does not contain claude-usage.json');
+      if (!file.truncated) return file.content;
+      var u = null;
+      try { u = new URL(file.raw_url); } catch (e) { u = null; }
+      if (!u || u.protocol !== 'https:' || u.hostname !== 'gist.githubusercontent.com' || u.port) throw syncErr('The gist file could not be read');
+      return fetch(u.href, opts).then(function (r2) {
+        if (r2.status === 403 || r2.status === 429) throw syncErr('GitHub is limiting requests. Trying again later');
+        if (!r2.ok) throw syncErr('The gist file could not be read');
+        return r2.text();
+      }, function (err) { throw netErr(err); });
+    }, function (err) {
+      if (err && err.userMessage) throw err;
+      throw netErr(err);
+    }).then(function (content) {
+      clearTimeout(timer);
+      return content;
+    }, function (err) {
+      clearTimeout(timer);
+      throw err;
+    });
+  }
+  async function syncNow(opts) {
+    opts = opts || {};
+    if (!connectCfg || syncing) return;
+    var gistId = connectCfg.gistId;
+    syncing = true;
+    updateConnectUi();
+    try {
+      var content = await fetchGistContent(gistId);
+      if (!connectCfg || connectCfg.gistId !== gistId) return resumeSync();
+      var data;
+      try { data = JSON.parse(content); } catch (e) { throw syncErr('The gist data could not be read.'); }
+      if (!data || typeof data !== 'object' || data.claudeTokenDashSync !== 1) throw syncErr('The gist data could not be read.');
+      var now = Date.now();
+      var parsed;
+      try { parsed = parseImport(content, now); } catch (e) { throw syncErr(e && e.message ? e.message : 'The gist data could not be read.'); }
+      var wasSample = ensureRealMode();
+      var incoming = parsed.records.map(function (r) {
+        if (r.kind === 'session') r.label = 'Session ' + r.id.replace(/^ccusage:session:/, '');
+        r.source = 'sync';
+        r.id = 'sync:' + r.id;
+        return r;
+      });
+      state.records = state.records.filter(function (r) { return r && r.source !== 'sync'; }).concat(incoming);
+      state.live = parseLiveLimits(data.limits, now);
+      connectCfg.lastSyncAt = now;
+      saveConnectCfg();
+      saveState();
+      syncStatus = 'ok';
+      syncError = '';
+      syncing = false;
+      updateConnectUi();
+      renderAll();
+      if (!opts.silent) showToast(wasSample ? 'Connected. Sample data removed.' : 'Synced ' + plural(incoming.length, 'row') + '.');
+    } catch (err) {
+      if (!connectCfg || connectCfg.gistId !== gistId) return resumeSync();
+      syncing = false;
+      syncStatus = 'error';
+      syncError = err && err.userMessage ? err.userMessage : (navigator.onLine === false ? 'You are offline. Showing the last data.' : 'The gist data could not be read.');
+      updateConnectUi();
+    }
+  }
+  // The ID was removed or replaced while a fetch ran: drop that result, then sync the new ID if there is one.
+  function resumeSync() {
+    syncing = false;
+    syncStatus = 'idle';
+    syncError = '';
+    updateConnectUi();
+    return syncNow({ silent: !!(connectCfg && connectCfg.lastSyncAt) });
+  }
+  function syncAge(ts) {
+    if (!ts) return '';
+    var diff = Math.max(0, Date.now() - ts);
+    if (diff < 60000) return 'just now';
+    var min = Math.floor(diff / 60000);
+    if (min < 60) return min + ' min ago';
+    var h = Math.floor(min / 60);
+    if (h < 24) return h + ' hr ago';
+    return Math.floor(h / 24) + ' d ago';
+  }
+  function isPhoneView() {
+    try { return !!(window.matchMedia && window.matchMedia('(max-width: 639px)').matches); } catch (e) { return false; }
+  }
+  function updateConnectButton() {
+    var btn = $('btnConnect'), dot = $('connectDot'), lbl = $('connectLabel');
+    if (!btn || !lbl) return;
+    var connected = !!connectCfg;
+    var failed = connected && syncStatus === 'error';
+    btn.classList.toggle('sync-error', failed);
+    dot.hidden = !connected || failed;
+    if (!connected) lbl.textContent = 'Connect';
+    else if (failed) lbl.textContent = 'Sync problem';
+    else if (connectCfg.lastSyncAt) lbl.textContent = 'Synced ' + syncAge(connectCfg.lastSyncAt);
+    else lbl.textContent = 'Syncing...';
+  }
+  function updateConnectUi() {
+    updateConnectButton();
+    var form = $('connectForm'), conn = $('connectConnected');
+    if (!form || !conn) return;
+    var connected = !!connectCfg;
+    form.hidden = false;
+    conn.hidden = !connected;
+    $('connectIosNote').hidden = !(connected && isPhoneView());
+    if (connected) {
+      var last = connectCfg.lastSyncAt ? 'Last synced ' + syncAge(connectCfg.lastSyncAt) : 'Not synced yet';
+      var st = $('connectStatus');
+      if (syncStatus === 'error' && syncError) st.textContent = syncError.replace(/\.?$/, '.') + (connectCfg.lastSyncAt ? ' Last synced ' + syncAge(connectCfg.lastSyncAt) : '');
+      else if (syncing) st.textContent = connectCfg.lastSyncAt ? last + '. Syncing...' : 'Syncing...';
+      else st.textContent = last;
+      $('connectSyncNow').disabled = syncing;
+    }
+  }
+  function openConnectDialog(prefill) {
+    var dlg = $('connectDialog');
+    $('connectError').hidden = true;
+    $('connectError').textContent = '';
+    if (typeof prefill === 'string' && prefill) $('connectInput').value = prefill;
+    else if (connectCfg) $('connectInput').value = connectCfg.gistId;
+    else $('connectInput').value = '';
+    updateConnectUi();
+    if (!dlg.open) dlg.showModal();
+    setTimeout(function () { $('connectInput').focus(); }, 0);
+  }
+  function connectFromInput() {
+    var raw = $('connectInput').value.trim();
+    var m = GIST_RE.exec(raw);
+    if (!m) {
+      var err = $('connectError');
+      err.textContent = 'That does not look like a gist ID or link. Paste the ID or the gist link.';
+      err.hidden = false;
+      return;
+    }
+    $('connectError').hidden = true;
+    $('connectError').textContent = '';
+    connectCfg = { gistId: m[0].toLowerCase(), lastSyncAt: null };
+    saveConnectCfg();
+    syncStatus = 'idle';
+    syncError = '';
+    updateConnectUi();
+    syncNow({ fromConnect: true });
+  }
+  function disconnectConnect() {
+    connectCfg = null;
+    saveConnectCfg();
+    state.records = state.records.filter(function (r) { return r && r.source !== 'sync'; });
+    state.live = null;
+    saveState();
+    syncStatus = 'idle';
+    syncError = '';
+    updateConnectUi();
+    renderAll();
+    showToast('Disconnected.');
+  }
+  function copyPhoneLink() {
+    if (!connectCfg) return;
+    var base = location.href.split('#')[0];
+    copyPlain(base + '#connect=' + connectCfg.gistId, 'Phone link copied.');
+  }
+  function handleConnectHash() {
+    var h = location.hash || '';
+    if (h.indexOf('#connect=') !== 0) return;
+    var raw = h.slice('#connect='.length);
+    try { raw = decodeURIComponent(raw); } catch (e) { /* keep raw */ }
+    var m = GIST_RE.exec(raw);
+    var id = m ? m[0].toLowerCase() : raw.trim();
+    openConnectDialog(id);
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
+  }
+
+  // ---------- Toast ----------
+  function showToast(text, opts) {
+    opts = opts || {};
+    var toast = $('toast'), txt = $('toastText'), act = $('toastAction');
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    pendingUndo = null;
+    txt.textContent = text;
+    if (opts.actionLabel && typeof opts.onAction === 'function') {
+      act.hidden = false;
+      act.textContent = opts.actionLabel;
+      pendingUndo = opts.onAction;
+    } else {
+      act.hidden = true;
+      act.textContent = 'Undo';
+    }
+    toast.hidden = false;
+    toastTimer = setTimeout(function () {
+      toast.hidden = true;
+      pendingUndo = null;
+      act.hidden = true;
+    }, opts.duration || (pendingUndo ? 7000 : 4000));
+  }
+  function hideToast() {
+    var toast = $('toast');
+    if (toast) toast.hidden = true;
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    pendingUndo = null;
+  }
+
+  // ---------- Shared tooltip ----------
+  function hideTip() {
+    var tip = $('tooltip');
+    if (tip) { tip.hidden = true; tip._source = null; }
+  }
+  function showTip(title, rows, anchorRect) {
+    var tip = $('tooltip');
+    if (!tip) return;
+    tip.textContent = '';
+    tip.appendChild(el('div', 'tt-title', title));
+    rows.forEach(function (r) {
+      var row = el('div', 'tt-row');
+      row.appendChild(el('span', 'tt-label', r[0]));
+      row.appendChild(el('span', 'tt-val', r[1]));
+      tip.appendChild(row);
+    });
+    tip.hidden = false;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var rect = tip.getBoundingClientRect();
+    var left = anchorRect.left + anchorRect.width / 2 - rect.width / 2;
+    left = clamp(left, 8, Math.max(8, vw - rect.width - 8));
+    var top = anchorRect.top - rect.height - 10;
+    if (top < 8) top = anchorRect.bottom + 12;
+    top = clamp(top, 8, Math.max(8, vh - rect.height - 8));
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = Math.round(top) + 'px';
+  }
+  function makeTipTrigger(node, anchorNode, title, rows) {
+    node.classList.add('tt-trigger');
+    function open() {
+      showTip(title, rows, anchorNode.getBoundingClientRect());
+      $('tooltip')._source = node;
+    }
+    node.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'touch') return;
+      open();
+    });
+    node.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'touch') return;
+      if ($('tooltip')._source === node) hideTip();
+    });
+    node.addEventListener('pointerdown', function (e) { node._ptype = e.pointerType; });
+    node.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (node._ptype === 'mouse') return;
+      var tip = $('tooltip');
+      if (!tip.hidden && tip._source === node) hideTip();
+      else open();
+    });
+    node.addEventListener('focus', open);
+    node.addEventListener('blur', function () { if ($('tooltip')._source === node) hideTip(); });
+  }
+
+  // ---------- Scales and chart helpers ----------
+  function niceScale(maxVal) {
+    var max = maxVal > 0 ? maxVal : 1;
+    var raw = max / 3;
+    var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var norm = raw / mag;
+    var step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * mag;
+    var top = Math.ceil(max / step) * step;
+    if (!(top > 0)) top = step;
+    var ticks = [];
+    for (var v = 0; v <= top + step * 0.001; v += step) ticks.push(Math.round(v * 1e6) / 1e6);
+    if (ticks.length < 2) ticks = [0, top];
+    return { max: top, step: step, ticks: ticks };
+  }
+  function roundedTopBar(x, y, w, h, r, fill) {
+    r = Math.max(0, Math.min(r, w / 2, h));
+    var d = 'M' + x + ' ' + (y + h) + ' L' + x + ' ' + (y + r) + ' Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y +
+      ' L' + (x + w - r) + ' ' + y + ' Q' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + r) + ' L' + (x + w) + ' ' + (y + h) + ' Z';
+    return svgEl('path', { d: d, fill: fill });
+  }
+
+  function drawDaysChart(m) {
+    var box = $('daysChart');
+    if (!box || box.hidden || box.offsetParent === null) return;
+    var W = Math.floor(box.clientWidth);
+    if (W < 80) return;
+    var H = 250;
+    var mg = { l: 46, r: 10, t: 26, b: 30 };
+    var plotW = W - mg.l - mg.r, plotH = H - mg.t - mg.b;
+    var baseY = mg.t + plotH;
+    box.textContent = '';
+    var days = m.days;
+    var maxTotal = 0;
+    days.forEach(function (d) { if (d.usage.total > maxTotal) maxTotal = d.usage.total; });
+    var scale = niceScale(maxTotal);
+    var svg = svgEl('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Tokens per day over the last 7 days' });
+    scale.ticks.forEach(function (t) {
+      var y = baseY - (t / scale.max) * plotH;
+      svg.appendChild(svgEl('line', { x1: mg.l, x2: W - mg.r, y1: y, y2: y, stroke: COLORS.grid, 'stroke-width': 1 }));
+      svg.appendChild(svgText(mg.l - 8, y + 4, fmtCompact(t), { 'text-anchor': 'end', 'font-size': 13, fill: COLORS.secondary }));
+    });
+    var bandW = plotW / 7;
+    var maxIndex = -1;
+    days.forEach(function (d, i) {
+      if (d.usage.total > 0 && (maxIndex === -1 || d.usage.total > days[maxIndex].usage.total)) maxIndex = i;
+    });
+    days.forEach(function (d, i) {
+      var u = d.usage;
+      var inCw = u.input + u.cacheWrite;
+      var out = u.output;
+      var barW = Math.min(24, Math.max(6, bandW * 0.5));
+      var x = mg.l + bandW * i + (bandW - barW) / 2;
+      var hIn = (inCw / scale.max) * plotH;
+      var hOut = (out / scale.max) * plotH;
+      if (out > 0) {
+        var gap = inCw > 0 ? 2 : 0;
+        var topO = baseY - hIn - hOut;
+        svg.appendChild(roundedTopBar(x, topO, barW, Math.max(1, hOut - gap), 4, COLORS.output));
+      }
+      if (inCw > 0) {
+        var topI = baseY - hIn;
+        var hI = Math.max(1, hIn);
+        if (out > 0) svg.appendChild(svgEl('rect', { x: x, y: topI, width: barW, height: hI, fill: COLORS.input }));
+        else svg.appendChild(roundedTopBar(x, topI, barW, hI, 4, COLORS.input));
+      }
+      if (i === maxIndex) {
+        svg.appendChild(svgText(mg.l + bandW * i + bandW / 2, Math.max(13, baseY - hIn - hOut - 8), fmtCompact(u.total), { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: COLORS.ink }));
+      }
+      svg.appendChild(svgText(mg.l + bandW * i + bandW / 2, H - 8, d.isToday ? 'Today' : d.weekday, { 'text-anchor': 'middle', 'font-size': 13, fill: d.isToday ? COLORS.ink : COLORS.secondary }));
+    });
+    days.forEach(function (d, i) {
+      var u = d.usage;
+      var g = svgEl('g', { 'class': 'band tt-trigger', tabindex: '0', role: 'img', 'aria-label': dayAria(d) });
+      g.appendChild(svgEl('rect', { 'class': 'band-ring', x: mg.l + bandW * i + 2, y: mg.t, width: Math.max(4, bandW - 4), height: plotH + 20, rx: 6, fill: 'none', stroke: COLORS.accent, 'stroke-width': 2 }));
+      var hit = svgEl('rect', { x: mg.l + bandW * i, y: mg.t, width: bandW, height: plotH + 26, fill: 'transparent' });
+      g.appendChild(hit);
+      var title = (d.isToday ? 'Today, ' : '') + d.weekday + ' ' + d.label;
+      var rows = [
+        ['Input', fmtInt(u.input)],
+        ['Output', fmtInt(u.output)],
+        ['Cache writes', fmtInt(u.cacheWrite)],
+        ['Cached reads', fmtInt(u.cacheRead)],
+        ['Total', fmtInt(u.total)],
+        ['Sessions', fmtInt(u.sessions)],
+        ['Cost', u.costUnknown ? 'Not priced' : fmtUsd(u.cost)]
+      ];
+      makeTipTrigger(g, hit, title, rows);
+      svg.appendChild(g);
+    });
+    box.appendChild(svg);
+  }
+  function dayAria(d) {
+    var u = d.usage;
+    return d.label + ' ' + d.weekday + ': ' + fmtInt(u.total) + ' tokens. Input ' + fmtInt(u.input) + ', output ' + fmtInt(u.output) +
+      ', cache writes ' + fmtInt(u.cacheWrite) + ', cached reads ' + fmtInt(u.cacheRead) + ', ' + plural(u.sessions, 'session') +
+      ', cost ' + (u.costUnknown ? 'not priced' : fmtUsd(u.cost)) + '.';
+  }
+
+  function drawDonutChart(m) {
+    var box = $('donutChart');
+    if (!box || box.hidden || box.offsetParent === null) return;
+    var W = Math.floor(box.clientWidth);
+    if (W < 80) return;
+    var H = 190;
+    box.textContent = '';
+    var split = m.modelSplit;
+    if (!split.length) return;
+    var svg = svgEl('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Tokens by model family over the last 7 days' });
+    var cx = W / 2, cy = H / 2, rOut = 72, thick = 26, rIn = rOut - thick, rMid = (rOut + rIn) / 2;
+    if (split.length === 1) {
+      svg.appendChild(svgEl('circle', { cx: cx, cy: cy, r: rMid, fill: 'none', stroke: COLORS.families[split[0].family] || COLORS.families.Other, 'stroke-width': thick }));
+    } else {
+      var angle = -Math.PI / 2;
+      split.forEach(function (s) {
+        var a0 = angle;
+        var a1 = angle + (s.pct / 100) * Math.PI * 2;
+        angle = a1;
+        var padA = 1 / rMid;
+        var st = a0 + padA, en = a1 - padA;
+        if (en <= st) return;
+        var large = (en - st) > Math.PI ? 1 : 0;
+        var ox0 = cx + rOut * Math.cos(st), oy0 = cy + rOut * Math.sin(st);
+        var ox1 = cx + rOut * Math.cos(en), oy1 = cy + rOut * Math.sin(en);
+        var ix0 = cx + rIn * Math.cos(en), iy0 = cy + rIn * Math.sin(en);
+        var ix1 = cx + rIn * Math.cos(st), iy1 = cy + rIn * Math.sin(st);
+        var d = 'M' + ox0 + ' ' + oy0 + ' A' + rOut + ' ' + rOut + ' 0 ' + large + ' 1 ' + ox1 + ' ' + oy1 +
+          ' L' + ix0 + ' ' + iy0 + ' A' + rIn + ' ' + rIn + ' 0 ' + large + ' 0 ' + ix1 + ' ' + iy1 + ' Z';
+        svg.appendChild(svgEl('path', { d: d, fill: COLORS.families[s.family] || COLORS.families.Other }));
+      });
+    }
+    svg.appendChild(svgText(cx, cy + 2, fmtCompact(m.modelTotal), { 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 600, fill: COLORS.ink }));
+    svg.appendChild(svgText(cx, cy + 22, 'tokens', { 'text-anchor': 'middle', 'font-size': 13, fill: COLORS.secondary }));
+    box.appendChild(svg);
+  }
+  function renderDonutLegend(m) {
+    var legend = $('donutLegend');
+    legend.textContent = '';
+    m.modelSplit.forEach(function (s) {
+      var li = document.createElement('li');
+      var sw = el('span', 'sw');
+      sw.style.background = COLORS.families[s.family] || COLORS.families.Other;
+      li.appendChild(sw);
+      li.appendChild(el('span', 'lname', s.family));
+      li.appendChild(el('span', 'ltok', fmtCompact(s.tokens) + ' tokens'));
+      li.appendChild(el('span', 'lpct', s.pct >= 10 ? Math.round(s.pct) + '%' : s.pct.toFixed(1) + '%'));
+      legend.appendChild(li);
+    });
+  }
+
+  function drawScatterChart(m) {
+    var box = $('scatterChart');
+    if (!box || box.hidden || box.offsetParent === null) return;
+    var W = Math.floor(box.clientWidth);
+    if (W < 90) return;
+    var H = 280;
+    var mg = { l: 50, r: 16, t: 36, b: 42 };
+    var plotW = W - mg.l - mg.r, plotH = H - mg.t - mg.b;
+    box.textContent = '';
+    var pts = m.scatter.points;
+    var maxYVal = m.healthyAvg;
+    pts.forEach(function (p) { if (p.y > maxYVal) maxYVal = p.y; });
+    var maxXVal = 10;
+    pts.forEach(function (p) { if (p.minutes > maxXVal) maxXVal = p.minutes; });
+    var yScale = niceScale(maxYVal), xScale = niceScale(maxXVal);
+    var xPos = function (v) { return mg.l + (v / xScale.max) * plotW; };
+    var yPos = function (v) { return mg.t + plotH - (v / yScale.max) * plotH; };
+    var svg = svgEl('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Session length in minutes versus tokens over the last 7 days' });
+    yScale.ticks.forEach(function (t) {
+      var y = yPos(t);
+      svg.appendChild(svgEl('line', { x1: mg.l, x2: W - mg.r, y1: y, y2: y, stroke: COLORS.grid, 'stroke-width': 1 }));
+      svg.appendChild(svgText(mg.l - 8, y + 4, fmtCompact(t), { 'text-anchor': 'end', 'font-size': 13, fill: COLORS.secondary }));
+    });
+    xScale.ticks.forEach(function (t) {
+      var x = xPos(t);
+      svg.appendChild(svgEl('line', { x1: x, x2: x, y1: mg.t, y2: mg.t + plotH, stroke: COLORS.grid, 'stroke-width': 1 }));
+      svg.appendChild(svgText(x, mg.t + plotH + 18, String(Math.round(t)), { 'text-anchor': 'middle', 'font-size': 13, fill: COLORS.secondary }));
+    });
+    svg.appendChild(svgText(mg.l, 16, 'Tokens', { 'font-size': 13, fill: COLORS.secondary }));
+    svg.appendChild(svgText(mg.l + plotW / 2, H - 4, 'Session length (minutes)', { 'text-anchor': 'middle', 'font-size': 13, fill: COLORS.secondary }));
+    var hy = yPos(m.healthyAvg);
+    svg.appendChild(svgEl('line', { x1: mg.l, x2: W - mg.r, y1: hy, y2: hy, stroke: COLORS.secondary, 'stroke-width': 1, 'stroke-dasharray': '4 4' }));
+    svg.appendChild(svgText(W - mg.r, hy - 6 < 16 ? hy + 15 : hy - 6, 'Healthy average ' + fmtCompact(m.healthyAvg), { 'text-anchor': 'end', 'font-size': 13, fill: COLORS.secondary }));
+    var ordered = pts.slice().sort(function (a, b) { return (a.outlier ? 1 : 0) - (b.outlier ? 1 : 0) || a.y - b.y; });
+    ordered.forEach(function (p) {
+      var cx = xPos(p.minutes), cy = yPos(p.y);
+      var c = svgEl('circle', {
+        cx: cx, cy: cy, r: 4.5, fill: p.outlier ? COLORS.accent : COLORS.muted, stroke: COLORS.surface, 'stroke-width': 2,
+        'class': 'tt-trigger scatter-dot', tabindex: '0', role: 'img',
+        'aria-label': (p.label || 'Session') + ', ' + fmtDuration(p.minutes) + ', ' + fmtInt(p.y) + ' tokens'
+      });
+      var rows = [
+        ['Start', fmtDateTime(p.start)],
+        ['Duration', fmtDuration(p.minutes) + (p.active ? ' (running)' : '')],
+        ['Tokens', fmtInt(p.y)],
+        ['Model', p.model]
+      ];
+      if (m.scatter.median > 0) rows.push(['Median', (p.y / m.scatter.median).toFixed(1) + 'x']);
+      if (p.cost != null) rows.push(['Cost', fmtUsd(p.cost)]);
+      makeTipTrigger(c, c, p.label || 'Session', rows);
+      svg.appendChild(c);
+    });
+    var labelled = m.scatter.outliers.slice().sort(function (a, b) { return b.y - a.y; }).slice(0, 3);
+    labelled.forEach(function (p) {
+      var cx = xPos(p.minutes), cy = yPos(p.y);
+      var txt = (p.label || 'Session') + ', ' + fmtCompact(p.y);
+      if (txt.length > 30) txt = txt.slice(0, 27) + '...';
+      var anchor = 'start', tx = cx + 9;
+      var approxW = txt.length * 6.6;
+      if (tx + approxW > W - 6) { anchor = 'end'; tx = cx - 9; }
+      var ty = cy - 9;
+      if (ty < mg.t + 12) ty = cy + 18;
+      svg.appendChild(svgText(tx, ty, txt, { 'text-anchor': anchor, 'font-size': 13, fill: COLORS.ink }));
+    });
+    box.appendChild(svg);
+  }
+
+  function redrawCharts() {
+    if (!lastMetrics) return;
+    if (viewState.days === 'chart') drawDaysChart(lastMetrics);
+    if (viewState.donut === 'chart') drawDonutChart(lastMetrics);
+    if (viewState.scatter === 'chart') drawScatterChart(lastMetrics);
+  }
+
+  // ---------- Render cards ----------
+  function renderKpis(m, now) {
+    var t = m.today;
+    $('kpiTodayTotal').textContent = fmtCompact(t.total);
+    $('kpiTodayInput').textContent = fmtCompact(t.input);
+    $('kpiTodayOutput').textContent = fmtCompact(t.output);
+    $('kpiTodayCw').textContent = fmtCompact(t.cacheWrite);
+    $('kpiTodayCr').textContent = '+' + fmtCompact(t.cacheRead);
+    var y = m.yesterday.total;
+    var deltaText;
+    if (t.total <= 0 && y <= 0) deltaText = 'No usage yet today';
+    else if (y <= 0) deltaText = 'No usage yesterday';
+    else {
+      var pct = ((t.total - y) / y) * 100;
+      if (Math.abs(pct) < 0.5) deltaText = 'Same as yesterday';
+      else deltaText = (pct > 0 ? 'Up ' : 'Down ') + Math.abs(Math.round(pct)) + '% vs yesterday';
+    }
+    $('kpiTodayDelta').textContent = deltaText;
+
+    // Quota card
+    var open = m.window.state === 'open';
+    var cap5h = m.caps.cap5h, capWeek = m.caps.capWeek;
+    var C = 2 * Math.PI * 40;
+    var ringFg = $('ringFg');
+    ringFg.style.strokeDasharray = C + ' ' + C;
+    var pct5 = m.pct5h;
+    var status = m.status5h;
+    var ringCenter = $('ringCenter');
+    if (!open) ringCenter.textContent = cap5h != null ? '0%' : '0';
+    else if (pct5 != null) ringCenter.textContent = Math.round(pct5) + '%';
+    else ringCenter.textContent = fmtCompact(m.window.tokens);
+    ringCenter.classList.toggle('warn', open && status.key === 'warn');
+    ringCenter.classList.toggle('crit', open && status.key === 'crit');
+    var fillFrac = open && pct5 != null ? clamp(pct5, 0, 100) / 100 : 0;
+    ringFg.style.strokeDashoffset = C * (1 - fillFrac);
+    ringFg.style.stroke = open ? status.color : COLORS.accent;
+    var liveWin = m.window.live;
+    if (!open) $('quota5hText').textContent = 'No open window yet';
+    else if (liveWin) $('quota5hText').textContent = fmtCompact(m.window.tokens) + ' tokens tracked';
+    else if (cap5h != null) $('quota5hText').textContent = fmtCompact(m.window.tokens) + ' of ' + fmtCompact(cap5h) + ' used';
+    else $('quota5hText').textContent = fmtCompact(m.window.tokens) + ' used in this window';
+    if (liveWin) {
+      $('quota5hStatus').textContent = (status.label ? status.label + '. ' : '') + 'From Claude, as of ' + fmtClock(m.live.savedAt);
+      $('quota5hStatus').className = 'quota-status' + (status.key === 'warn' ? ' warn' : status.key === 'crit' ? ' crit' : '');
+    } else {
+      $('quota5hStatus').textContent = open ? status.label : '';
+      $('quota5hStatus').className = 'quota-status' + (open && status.key === 'warn' ? ' warn' : open && status.key === 'crit' ? ' crit' : '');
+    }
+    var hasLiveLimits = !!(m.live && (m.live.active5 || m.live.active7));
+    var wStatus = m.statusWeek;
+    var wFrac = m.pctWeek != null ? clamp(m.pctWeek, 0, 100) / 100 : 0;
+    $('weeklyBar').style.width = (wFrac * 100) + '%';
+    $('weeklyBar').style.background = wStatus.key === 'warn' ? COLORS.warn : wStatus.key === 'crit' ? COLORS.crit : COLORS.accent;
+    var weekValue;
+    if (m.weekly.live) weekValue = fmtCompact(m.weekly.tokens) + ' tracked (' + Math.round(m.pctWeek) + '%)';
+    else if (capWeek != null) weekValue = fmtCompact(m.weekly.tokens) + ' of ' + fmtCompact(capWeek) + ' (' + Math.round(m.pctWeek) + '%)';
+    else weekValue = fmtCompact(m.weekly.tokens) + (hasLiveLimits ? ' tracked' : ' used, no limit set');
+    var weekLine = $('quotaWeekText');
+    weekLine.textContent = '';
+    weekLine.appendChild(el('span', 'quota-label', 'Weekly'));
+    weekLine.appendChild(document.createTextNode(' '));
+    weekLine.appendChild(el('span', 'quota-value', weekValue));
+    if (capWeek != null || m.weekly.live) {
+      $('quotaWeekStatus').textContent = wStatus.label;
+      $('quotaWeekStatus').className = 'quota-status' + (wStatus.key === 'warn' ? ' warn' : wStatus.key === 'crit' ? ' crit' : '');
+    } else {
+      $('quotaWeekStatus').textContent = '';
+      $('quotaWeekStatus').className = 'quota-status';
+    }
+    $('kpiTodayCost').textContent = fmtUsd(m.todayCost);
+    $('kpi7Cost').textContent = fmtUsd(m.last7Cost);
+    var unpriced = $('kpiUnpriced');
+    if (m.unpricedSessions > 0) { unpriced.textContent = plural(m.unpricedSessions, 'session') + ' unpriced'; unpriced.hidden = false; }
+    else if (m.last7CostUnknown) { unpriced.textContent = 'Some records are unpriced'; unpriced.hidden = false; }
+    else { unpriced.hidden = true; unpriced.textContent = ''; }
+    $('btnSetLimit').hidden = !(cap5h == null && capWeek == null && !hasLiveLimits);
+    $('btnSetLimit').textContent = 'Set your limit';
+
+    // Reset card
+    var cd = $('countdownText');
+    if (open) {
+      cd.textContent = fmtHMS(m.window.end - now);
+      cd.classList.remove('is-text');
+      $('resetClock').textContent = 'Resets at ' + fmtClock(m.window.end);
+    } else {
+      cd.textContent = 'Starts with your next session';
+      cd.classList.add('is-text');
+      $('resetClock').textContent = '';
+    }
+    var wk = m.weekly;
+    if (wk.at != null) {
+      var daysAhead = (wk.at - now) / 86400000;
+      var when = daysAhead < 6.5 ? fmtWeekday(wk.at) + ' ' + fmtClock(wk.at) : fmtDayShort(wk.at) + ' ' + fmtClock(wk.at);
+      $('weeklyResetText').textContent = 'Weekly resets ' + when + (wk.assumed ? ' (assumed)' : '');
+    } else $('weeklyResetText').textContent = '';
+
+    // Sessions card
+    var onlyDailyBlock = !m.hasSessions && m.hasDailyOrBlock;
+    $('kpiSessCounts').hidden = onlyDailyBlock;
+    $('kpiSessHint').hidden = !onlyDailyBlock;
+    if (!onlyDailyBlock) {
+      $('kpiSessToday').textContent = fmtInt(m.sessions.today);
+      $('kpiSess7').textContent = fmtInt(m.sessions.last7) + ' in the last 7 days';
+      $('activeText').textContent = fmtInt(m.sessions.activeNow) + ' active now';
+      $('activeDot').classList.toggle('on', m.sessions.activeNow > 0);
+    }
+
+    // Pace card
+    $('kpiAvg').textContent = m.avgSession != null ? fmtCompact(m.avgSession) : '0';
+    $('kpiAvgLabel').textContent = 'tokens per session, 7 days';
+    $('kpiHealthy').textContent = 'Healthy average ' + fmtCompact(m.healthyAvg);
+    $('kpiBurn').textContent = open ? fmtCompact(m.window.burnRate) + ' tokens/hour' : 'No open window';
+    var roText = '';
+    var ro = m.runOut;
+    if (open && ro && (ro.live || cap5h != null)) {
+      if (ro.state === 'no-burn') roText = 'No burn to project yet';
+      else if (ro.state === 'no-cap') roText = '';
+      else if (ro.state === 'runs-out') roText = 'Runs out around ' + fmtClock(ro.at);
+      else if (ro.state === 'resets-first') roText = 'Resets first, about ' + Math.round(ro.pctAtReset) + '% at reset';
+      else if (ro.state === 'over') roText = ro.live ? 'Over the limit (' + Math.round(m.window.livePct) + '% used)' : 'Over the limit by ' + fmtCompact(m.window.tokens - cap5h);
+    } else if (open && cap5h == null && !hasLiveLimits) roText = 'Set a 5-hour limit to project run-out';
+    $('kpiRunout').textContent = roText;
+  }
+
+  function renderDays(m, isEmpty) {
+    var box = $('daysChart'), tableWrap = $('daysTableWrap'), quiet = $('daysQuiet'), btn = $('toggleDaysTable');
+    var hasAny = m.days.some(function (d) { return d.usage.total > 0 || d.usage.cacheRead > 0; });
+    var showQuiet = isEmpty || !hasAny;
+    quiet.textContent = isEmpty ? 'No usage logged yet' : 'No tokens in the last 7 days';
+    quiet.hidden = !showQuiet;
+    btn.disabled = showQuiet;
+    if (showQuiet) { box.hidden = true; tableWrap.hidden = true; return; }
+    var isTable = viewState.days === 'table';
+    btn.textContent = isTable ? 'Chart' : 'Table';
+    btn.setAttribute('aria-pressed', isTable ? 'true' : 'false');
+    box.hidden = isTable;
+    tableWrap.hidden = !isTable;
+    if (isTable) renderDaysTable(m);
+    else drawDaysChart(m);
+  }
+  function renderDaysTable(m) {
+    var wrap = $('daysTableWrap');
+    wrap.textContent = '';
+    var table = document.createElement('table');
+    table.className = 'data';
+    var thead = document.createElement('thead');
+    var hr = document.createElement('tr');
+    ['Date', 'Input', 'Output', 'Cache writes', 'Cached reads', 'Total', 'Sessions', 'Cost'].forEach(function (h, i) {
+      var th = el('th', i >= 1 && i <= 7 ? 'num' : '', h);
+      th.scope = 'col';
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+    var tbody = document.createElement('tbody');
+    m.days.forEach(function (d) {
+      var u = d.usage;
+      var tr = document.createElement('tr');
+      tr.appendChild(el('td', '', (d.isToday ? 'Today, ' : '') + d.weekday + ' ' + d.label));
+      [u.input, u.output, u.cacheWrite, u.cacheRead, u.total, u.sessions].forEach(function (v) { tr.appendChild(el('td', 'num', fmtInt(v))); });
+      tr.appendChild(el('td', 'num', u.costUnknown ? 'Not priced' : fmtUsd(u.cost)));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+  }
+
+  function renderDonut(m, isEmpty) {
+    var box = $('donutChart'), legend = $('donutLegend'), tableWrap = $('donutTableWrap'), quiet = $('donutQuiet'), btn = $('toggleDonutTable');
+    var hasAny = m.modelTotal > 0;
+    var showQuiet = isEmpty || !hasAny;
+    quiet.textContent = isEmpty ? 'No usage logged yet' : 'No tokens in the last 7 days';
+    quiet.hidden = !showQuiet;
+    btn.disabled = showQuiet;
+    if (showQuiet) {
+      box.hidden = true; legend.hidden = true; tableWrap.hidden = true; legend.textContent = ''; box.textContent = '';
+      return;
+    }
+    var isTable = viewState.donut === 'table';
+    btn.textContent = isTable ? 'Chart' : 'Table';
+    btn.setAttribute('aria-pressed', isTable ? 'true' : 'false');
+    box.hidden = isTable;
+    legend.hidden = isTable;
+    tableWrap.hidden = !isTable;
+    if (isTable) renderDonutTable(m);
+    else { renderDonutLegend(m); drawDonutChart(m); }
+  }
+  function renderDonutTable(m) {
+    var wrap = $('donutTableWrap');
+    wrap.textContent = '';
+    var table = document.createElement('table');
+    table.className = 'data';
+    var thead = document.createElement('thead');
+    var hr = document.createElement('tr');
+    ['Model', 'Tokens', 'Share'].forEach(function (h, i) {
+      var th = el('th', i >= 1 ? 'num' : '', h);
+      th.scope = 'col';
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+    var tbody = document.createElement('tbody');
+    m.modelSplit.forEach(function (s) {
+      var tr = document.createElement('tr');
+      tr.appendChild(el('td', '', s.family));
+      tr.appendChild(el('td', 'num', fmtInt(s.tokens)));
+      tr.appendChild(el('td', 'num', s.pct.toFixed(1) + '%'));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+  }
+
+  function renderScatter(m, isEmpty) {
+    var box = $('scatterChart'), tableWrap = $('scatterTableWrap'), quiet = $('scatterQuiet'), btn = $('toggleScatterTable');
+    var pts = m.scatter.points;
+    var showQuiet = isEmpty || pts.length === 0;
+    quiet.textContent = isEmpty ? 'No usage logged yet' : 'No sessions with a known duration in the last 7 days';
+    quiet.hidden = !showQuiet;
+    btn.disabled = showQuiet;
+    $('scatterSub').textContent = pts.length >= 4 ? 'Last 7 days. Outliers are more than 2.5x the median.' : 'Last 7 days. Outliers are highlighted once there are at least 4 sessions.';
+    if (m.scatter.excluded > 0) $('scatterNote').textContent = plural(m.scatter.excluded, 'session') + ' in the last 7 days left out because the duration is unknown.';
+    else if (m.sessions.last7 > 0) $('scatterNote').textContent = 'All ' + plural(m.sessions.last7, 'session') + ' in the last 7 days have a known duration.';
+    else $('scatterNote').textContent = '';
+    if (showQuiet) { box.hidden = true; tableWrap.hidden = true; return; }
+    var isTable = viewState.scatter === 'table';
+    btn.textContent = isTable ? 'Chart' : 'Table';
+    btn.setAttribute('aria-pressed', isTable ? 'true' : 'false');
+    box.hidden = isTable;
+    tableWrap.hidden = !isTable;
+    if (isTable) renderScatterTable(m);
+    else drawScatterChart(m);
+  }
+  function renderScatterTable(m) {
+    var wrap = $('scatterTableWrap');
+    wrap.textContent = '';
+    var table = document.createElement('table');
+    table.className = 'data';
+    var thead = document.createElement('thead');
+    var hr = document.createElement('tr');
+    ['Session', 'Start', 'Model', 'Duration', 'Tokens', 'vs median'].forEach(function (h, i) {
+      var th = el('th', i >= 3 ? 'num' : '', h);
+      th.scope = 'col';
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+    var tbody = document.createElement('tbody');
+    m.scatter.points.slice().sort(function (a, b) { return b.y - a.y; }).forEach(function (p) {
+      var tr = document.createElement('tr');
+      if (p.outlier) tr.className = 'outlier-row';
+      tr.appendChild(el('td', 'label-cell', (p.label || 'Session') + (p.outlier ? ' (outlier)' : '')));
+      tr.appendChild(el('td', '', fmtDateTime(p.start)));
+      tr.appendChild(el('td', '', p.model));
+      tr.appendChild(el('td', 'num', fmtDuration(p.minutes)));
+      tr.appendChild(el('td', 'num', fmtInt(p.y)));
+      tr.appendChild(el('td', 'num', m.scatter.median > 0 ? (p.y / m.scatter.median).toFixed(1) + 'x' : 'n/a'));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+  }
+
+  function renderTips(tips) {
+    var list = $('tipsList');
+    list.textContent = '';
+    tips.forEach(function (tip) {
+      var li = el('li', 'tip');
+      var sev = el('span', 'tip-sev' + (tip.severity === 'warn' ? ' warn' : tip.severity === 'good' ? ' good' : ''));
+      var dot = el('span', 'dot');
+      dot.style.background = tip.severity === 'warn' ? COLORS.warn : tip.severity === 'good' ? COLORS.good : COLORS.secondary;
+      sev.appendChild(dot);
+      sev.appendChild(document.createTextNode(tip.severity === 'warn' ? 'Worth fixing' : tip.severity === 'good' ? 'Good' : 'Tip'));
+      li.appendChild(sev);
+      li.appendChild(el('div', 'tip-title', tip.title));
+      li.appendChild(el('p', 'tip-body', tip.body));
+      list.appendChild(li);
+    });
+  }
+
+  function cloneRec(r) { return JSON.parse(JSON.stringify(r)); }
+
+  function renderSessions(m, now) {
+    var body = $('sessionsBody');
+    var empty = $('sessionsEmpty');
+    var btnAll = $('btnShowAll');
+    var note = $('unpricedNote');
+    body.textContent = '';
+    var infos = m.sessionInfos.slice().sort(function (a, b) {
+      var ta = a.rawStart != null ? a.rawStart : (a.pointTime != null ? a.pointTime : a.importedAt);
+      var tb = b.rawStart != null ? b.rawStart : (b.pointTime != null ? b.pointTime : b.importedAt);
+      return tb - ta;
+    });
+    if (!infos.length) {
+      empty.textContent = m.hasDailyOrBlock
+        ? "No session rows yet. Daily and block imports don't include individual sessions."
+        : 'No session records yet. Log a session or import ccusage session data to see it here.';
+      empty.hidden = false;
+      btnAll.hidden = true;
+    } else {
+      empty.hidden = true;
+      var limit = showAllSessions ? infos.length : 8;
+      var shown = infos.slice(0, limit);
+      shown.forEach(function (si) {
+        var rec = si.rec;
+        var tr = document.createElement('tr');
+        var when = si.rawStart != null ? si.rawStart : (si.pointTime != null ? si.pointTime : rec.importedAt);
+        tr.appendChild(el('td', 's-start', fmtDateTime(when)));
+        var labelTd = el('td', 'label-cell s-label', rec.label || 'Session');
+        labelTd.title = rec.label || 'Session';
+        tr.appendChild(labelTd);
+        tr.appendChild(el('td', 's-model', displayModel(primaryModelName(rec))));
+        var durText;
+        if (si.rawStart == null) durText = 'Unknown';
+        else if (si.active) durText = fmtDuration((now - si.rawStart) / 60000) + ' (running)';
+        else durText = fmtDuration(Math.max(0, ((si.effEnd != null ? si.effEnd : si.rawStart) - si.rawStart) / 60000));
+        tr.appendChild(el('td', 's-dur', durText));
+        tr.appendChild(el('td', 'num s-in', fmtInt(si.tokens.input)));
+        tr.appendChild(el('td', 'num s-out', fmtInt(si.tokens.output)));
+        tr.appendChild(el('td', 'num s-cr', fmtInt(si.tokens.cacheRead)));
+        tr.appendChild(el('td', 'num s-cost', si.cost != null ? fmtUsd(si.cost) : 'Not priced'));
+        var actTd = el('td', 'actions-cell s-actions');
+        if (rec.source !== 'sync') {
+          var editBtn = el('button', 'btn small text-btn', 'Edit');
+          editBtn.type = 'button';
+          editBtn.dataset.act = 'edit';
+          editBtn.dataset.id = rec.id;
+          if (sampleMode) { editBtn.disabled = true; editBtn.title = 'Clear sample data to change sample sessions'; }
+          actTd.appendChild(editBtn);
+          if (si.active) {
+            var endBtn = el('button', 'btn small text-btn', 'End');
+            endBtn.type = 'button';
+            endBtn.dataset.act = 'end';
+            endBtn.dataset.id = rec.id;
+            if (sampleMode) { endBtn.disabled = true; endBtn.title = 'Clear sample data to change sample sessions'; }
+            actTd.appendChild(endBtn);
+          }
+          var delBtn = el('button', 'btn small text-btn', 'Delete');
+          delBtn.type = 'button';
+          delBtn.dataset.act = 'delete';
+          delBtn.dataset.id = rec.id;
+          if (sampleMode) { delBtn.disabled = true; delBtn.title = 'Clear sample data to change sample sessions'; }
+          actTd.appendChild(delBtn);
+        }
+        tr.appendChild(actTd);
+        body.appendChild(tr);
+      });
+      btnAll.hidden = infos.length <= 8;
+      btnAll.textContent = showAllSessions ? 'Show fewer' : 'Show all';
+      btnAll.setAttribute('aria-pressed', showAllSessions ? 'true' : 'false');
+    }
+    if (m.unpricedAll > 0) {
+      note.textContent = plural(m.unpricedAll, 'session') + ' unpriced. Unknown models are left out of cost totals.';
+      note.hidden = false;
+    } else { note.hidden = true; note.textContent = ''; }
+  }
+
+  // ---------- Main render ----------
+  function effectiveSettings() {
+    var s = state.settings;
+    var base = sampleMode && sampleCaps
+      ? { compact: s.compact, cap5h: sampleCaps.cap5h, capWeek: sampleCaps.capWeek, healthyAvg: s.healthyAvg, reset5h: s.reset5h, resetWeek: s.resetWeek }
+      : { compact: s.compact, cap5h: s.cap5h, capWeek: s.capWeek, healthyAvg: s.healthyAvg, reset5h: s.reset5h, resetWeek: s.resetWeek };
+    base.live = state.live || null;
+    return base;
+  }
+  function renderAll() {
+    var now = Date.now();
+    lastRender = now;
+    sampleMode = state.records.length === 0 && !state.sampleCleared;
+    if (sampleMode) {
+      if (!sampleRecords) sampleRecords = makeSampleRecords(now);
+      if (!sampleCaps) sampleCaps = sampleCapsFor(sampleRecords, state.settings, now);
+    }
+    var records = sampleMode ? sampleRecords : state.records;
+    var settings = effectiveSettings();
+    var m = computeMetrics(records, settings, now);
+    var tips = buildTips(m);
+    lastMetrics = m;
+    updateStorageNotice();
+    $('sampleBanner').hidden = !sampleMode;
+    var isEmpty = !sampleMode && state.records.length === 0 && !state.live;
+    $('emptyState').hidden = !isEmpty;
+    $('kpiRow').hidden = isEmpty;
+    $('rowSessions').hidden = isEmpty;
+    document.body.classList.toggle('compact', !!state.settings.compact);
+    $('btnCompact').setAttribute('aria-pressed', state.settings.compact ? 'true' : 'false');
+    hideTip();
+    renderKpis(m, now);
+    renderDays(m, isEmpty);
+    renderDonut(m, isEmpty);
+    renderScatter(m, isEmpty);
+    renderTips(tips);
+    renderSessions(m, now);
+  }
+
+  // ---------- Quick log dialog ----------
+  function setLogTab(tab) {
+    var quick = tab !== 'paste';
+    $('tabQuick').setAttribute('aria-selected', quick ? 'true' : 'false');
+    $('tabQuick').tabIndex = quick ? 0 : -1;
+    $('tabPaste').setAttribute('aria-selected', quick ? 'false' : 'true');
+    $('tabPaste').tabIndex = quick ? -1 : 0;
+    $('panelQuick').hidden = !quick;
+    $('panelPaste').hidden = quick;
+  }
+  function updateModelOtherVisibility() {
+    var isOther = $('qModel').value === 'other';
+    $('qModelOtherWrap').hidden = !isOther;
+    if (!isOther) $('qModelOther').value = '';
+  }
+  function updateRunningState() {
+    $('qDuration').disabled = $('qRunning').checked;
+  }
+  function openLogDialog(opts) {
+    opts = opts || {};
+    editingId = null;
+    var rec = opts.record || null;
+    var now = Date.now();
+    $('qError').hidden = true;
+    $('qError').textContent = '';
+    $('qSyncNote').hidden = !connectCfg;
+    if (rec) {
+      editingId = rec.id;
+      $('qLabel').value = rec.label || '';
+      var sel = $('qModel');
+      var mname = rec.models && rec.models.length ? rec.models[0].name : '';
+      var found = false;
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === mname) { sel.value = mname; found = true; break; }
+      }
+      if (!found) { sel.value = 'other'; $('qModelOther').value = mname || 'Unknown'; }
+      else $('qModelOther').value = '';
+      var st = rec.start != null ? rec.start : (rec.end != null ? rec.end - 30 * 60000 : now - 30 * 60000);
+      $('qStart').value = toLocalInput(st);
+      var active = isSessionActive(rec, now);
+      $('qRunning').checked = active;
+      var dur = 30;
+      if (!active && rec.start != null && rec.end != null && rec.end > rec.start) dur = Math.round((rec.end - rec.start) / 60000);
+      $('qDuration').value = String(dur);
+      var tk = recTokens(rec);
+      $('qInput').value = String(Math.round(tk.input));
+      $('qOutput').value = String(Math.round(tk.output));
+      $('qCw').value = String(Math.round(tk.cacheWrite));
+      $('qCr').value = String(Math.round(tk.cacheRead));
+      $('logTitle').textContent = 'Edit session';
+      $('qSave').textContent = 'Save changes';
+    } else {
+      $('qLabel').value = '';
+      $('qModel').value = 'claude-opus-5-6';
+      $('qModelOther').value = '';
+      $('qStart').value = toLocalInput(now - 30 * 60000);
+      $('qRunning').checked = false;
+      $('qDuration').value = '30';
+      $('qInput').value = '';
+      $('qOutput').value = '';
+      $('qCw').value = '';
+      $('qCr').value = '';
+      $('logTitle').textContent = 'Log usage';
+      $('qSave').textContent = 'Save session';
+    }
+    updateModelOtherVisibility();
+    updateRunningState();
+    var dlg = $('logDialog');
+    setLogTab(opts.tab === 'paste' ? 'paste' : 'quick');
+    if (!dlg.open) dlg.showModal();
+    if (opts.tab === 'paste') setTimeout(function () { $('pasteJson').focus(); }, 0);
+    else setTimeout(function () { $('qLabel').focus(); }, 0);
+  }
+  function submitQuick(e) {
+    if (e) e.preventDefault();
+    var errEl = $('qError');
+    function fail(msg, focusEl) {
+      errEl.textContent = msg;
+      errEl.hidden = false;
+      if (focusEl) focusEl.focus();
+    }
+    errEl.hidden = true;
+    var model;
+    if ($('qModel').value === 'other') {
+      model = $('qModelOther').value.trim();
+      if (!model) return fail('Model: enter a model name, for example claude-opus-5-6.', $('qModelOther'));
+    } else model = $('qModel').value;
+    var start = fromLocalInput($('qStart').value);
+    if (start == null) return fail('Start: enter a valid date and time.', $('qStart'));
+    var running = $('qRunning').checked;
+    var dur = 30;
+    if (!running) {
+      dur = Number($('qDuration').value);
+      if (!isFinite(dur) || dur < 0) return fail('Duration: enter 0 or more minutes.', $('qDuration'));
+    }
+    var fields = [['qInput', 'Input tokens'], ['qOutput', 'Output tokens'], ['qCw', 'Cache write tokens'], ['qCr', 'Cache read tokens']];
+    var vals = {};
+    for (var i = 0; i < fields.length; i++) {
+      var inp = $(fields[i][0]);
+      var v = parseTokenCount(inp.value);
+      if (isNaN(v)) return fail(fields[i][1] + ': enter a number like 12000, 12k or 1.2M.', inp);
+      vals[fields[i][0]] = v;
+    }
+    var now = Date.now();
+    var wasSample = ensureRealMode();
+    var label = $('qLabel').value.trim();
+    if (!label) label = displayModel(model) + ' session';
+    var recordId = editingId || ('manual:' + now + ':' + Math.random().toString(36).slice(2, 8));
+    var idx = -1;
+    if (editingId) {
+      for (var j = 0; j < state.records.length; j++) if (state.records[j].id === editingId) { idx = j; break; }
+      if (idx < 0) recordId = 'manual:' + now + ':' + Math.random().toString(36).slice(2, 8);
+    }
+    var record = {
+      id: recordId, kind: 'session', source: 'manual', label: label,
+      start: start, end: running ? null : start + dur * 60000, day: null, active: running,
+      input: vals.qInput, output: vals.qOutput, cacheWrite: vals.qCw, cacheRead: vals.qCr,
+      cost: null,
+      models: [{ name: model, input: vals.qInput, output: vals.qOutput, cacheWrite: vals.qCw, cacheRead: vals.qCr, cost: null }],
+      importedAt: idx >= 0 ? (state.records[idx].importedAt || now) : now
+    };
+    if (idx >= 0) state.records[idx] = record;
+    else state.records.push(record);
+    saveState();
+    $('logDialog').close();
+    renderAll();
+    var msg = idx >= 0 ? 'Session updated.' : 'Session saved.';
+    if (wasSample) msg = 'Sample data removed. ' + msg;
+    showToast(msg);
+  }
+
+  // ---------- Paste tab ----------
+  function updatePastePreview() {
+    var text = $('pasteJson').value;
+    var prev = $('pastePreview'), warn = $('pasteWarnings'), imp = $('pasteImport');
+    warn.textContent = '';
+    warn.hidden = true;
+    pasteParsed = null;
+    imp.disabled = true;
+    prev.className = 'sub';
+    if (!text.trim()) { prev.textContent = 'Paste JSON or choose a file to preview it.'; return; }
+    try {
+      var parsed = parseImport(text, Date.now());
+      if (!parsed.records.length && !parsed.settings) { prev.textContent = 'No usage rows in that JSON.'; return; }
+      pasteParsed = parsed;
+      if (!parsed.records.length) prev.textContent = 'No usage rows; settings will be imported.';
+      else prev.textContent = previewSummary(parsed);
+      if (parsed.warnings && parsed.warnings.length) {
+        parsed.warnings.forEach(function (w) {
+          var li = document.createElement('li');
+          li.textContent = w;
+          warn.appendChild(li);
+        });
+        warn.hidden = false;
+      }
+      imp.disabled = false;
+    } catch (err) {
+      prev.className = 'form-error';
+      prev.textContent = err && err.message ? err.message : 'That JSON could not be read.';
+    }
+  }
+  function readFileToPaste(file) {
+    if (!file) return;
+    function apply(text) { $('pasteJson').value = text; updatePastePreview(); }
+    if (file.text) file.text().then(apply, function () { showToast('Could not read that file.'); });
+    else {
+      var fr = new FileReader();
+      fr.onload = function () { apply(String(fr.result || '')); };
+      fr.onerror = function () { showToast('Could not read that file.'); };
+      fr.readAsText(file);
+    }
+  }
+  function applyImport(parsed) {
+    var wasSample = ensureRealMode();
+    state.records = mergeRecords(state.records, parsed.records);
+    if (parsed.settings) state.settings = normalizeSettings(parsed.settings);
+    saveState();
+    renderAll();
+    var msg = 'Imported ' + plural(parsed.records.length, 'row') + '.';
+    if (parsed.warnings && parsed.warnings.length) msg += ' ' + parsed.warnings.length + ' warning' + (parsed.warnings.length === 1 ? '' : 's') + '.';
+    if (wasSample) msg = 'Sample data removed. ' + msg;
+    showToast(msg);
+  }
+
+  // ---------- Limits dialog ----------
+  function openLimitsDialog() {
+    var s = state.settings;
+    $('lCap5h').value = s.cap5h != null ? String(Math.round(s.cap5h)) : '';
+    $('lCapWeek').value = s.capWeek != null ? String(Math.round(s.capWeek)) : '';
+    $('lHealthy').value = String(Math.round(s.healthyAvg || DEFAULT_HEALTHY));
+    $('lPct5h').value = '';
+    $('lPctWeek').value = '';
+    $('lReset5h').value = s.reset5h != null ? toLocalInput(s.reset5h) : '';
+    $('lResetWeek').value = s.resetWeek != null ? toLocalInput(s.resetWeek) : '';
+    $('limitsError').hidden = true;
+    $('limitsError').textContent = '';
+    var dlg = $('limitsDialog');
+    if (!dlg.open) dlg.showModal();
+    setTimeout(function () { $('lCap5h').focus(); }, 0);
+  }
+  function submitLimits(e) {
+    if (e) e.preventDefault();
+    var errEl = $('limitsError');
+    function fail(msg, focusEl) {
+      errEl.textContent = msg;
+      errEl.hidden = false;
+      if (focusEl) focusEl.focus();
+    }
+    errEl.hidden = true;
+    var m = lastMetrics;
+    if (!m) { renderAll(); m = lastMetrics; }
+    var cap5hRaw = $('lCap5h').value.trim();
+    var cap5h = null;
+    if (cap5hRaw !== '') {
+      var v = parseTokenCount(cap5hRaw);
+      if (isNaN(v) || v <= 0) return fail('5-hour limit: enter a token count like 600000 or 600k, or leave it empty.', $('lCap5h'));
+      cap5h = v;
+    }
+    var capWeekRaw = $('lCapWeek').value.trim();
+    var capWeek = null;
+    if (capWeekRaw !== '') {
+      var v2 = parseTokenCount(capWeekRaw);
+      if (isNaN(v2) || v2 <= 0) return fail('Weekly limit: enter a token count like 2500000 or 2.5m, or leave it empty.', $('lCapWeek'));
+      capWeek = v2;
+    }
+    var healthyRaw = $('lHealthy').value.trim();
+    var healthy = DEFAULT_HEALTHY;
+    if (healthyRaw !== '') {
+      var hv = parseTokenCount(healthyRaw);
+      if (isNaN(hv) || hv <= 0) return fail('Healthy average: enter a token count above 0.', $('lHealthy'));
+      healthy = hv;
+    }
+    var p5raw = $('lPct5h').value.trim();
+    var pwRaw = $('lPctWeek').value.trim();
+    var p5 = null, pw = null;
+    if (p5raw !== '') {
+      p5 = Number(p5raw);
+      if (!isFinite(p5) || p5 <= 0 || p5 > 100) return fail('5-hour % used: enter a number above 0 and up to 100.', $('lPct5h'));
+    }
+    if (pwRaw !== '') {
+      pw = Number(pwRaw);
+      if (!isFinite(pw) || pw <= 0 || pw > 100) return fail('Weekly % used: enter a number above 0 and up to 100.', $('lPctWeek'));
+    }
+    if (p5 != null) {
+      var tracked5 = m.window.state === 'open' ? m.window.tokens : 0;
+      if (!(tracked5 > 0)) return fail('No tokens are tracked in the current 5-hour window, so a 5-hour limit cannot be worked out from a percentage yet.', $('lPct5h'));
+      cap5h = Math.round(tracked5 / (p5 / 100));
+    }
+    if (pw != null) {
+      var trackedW = m.weekly.tokens;
+      if (!(trackedW > 0)) return fail('No tokens are tracked this week, so a weekly limit cannot be worked out from a percentage yet.', $('lPctWeek'));
+      capWeek = Math.round(trackedW / (pw / 100));
+    }
+    var r5 = fromLocalInput($('lReset5h').value);
+    var rw = fromLocalInput($('lResetWeek').value);
+    state.settings = normalizeSettings({
+      compact: state.settings.compact, cap5h: cap5h, capWeek: capWeek, healthyAvg: healthy, reset5h: r5, resetWeek: rw
+    });
+    saveState();
+    renderAll();
+    $('limitsDialog').close();
+    showToast('Limits saved.');
+  }
+
+  // ---------- Export ----------
+  function buildExportObject() {
+    var records = sampleMode ? (sampleRecords || []) : state.records;
+    return exportState(records, state.settings, { sample: sampleMode, sampleCleared: state.sampleCleared, now: Date.now() });
+  }
+  function buildExportJSON() { return JSON.stringify(buildExportObject(), null, 2); }
+  function downloadFile(filename, text, mime) {
+    var blob = new Blob([text], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  function exportCSV() {
+    var text = toCSV(sampleMode ? (sampleRecords || []) : state.records, { sample: sampleMode });
+    downloadFile('claude-usage-' + localDayKey(Date.now()) + '.csv', text, 'text/csv;charset=utf-8');
+    showToast('CSV exported.');
+  }
+  function exportJSON() {
+    downloadFile('claude-usage-' + localDayKey(Date.now()) + '.json', buildExportJSON(), 'application/json');
+    showToast('JSON exported.');
+  }
+  function fallbackCopy(text, okMsg) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) { showToast(okMsg); return; }
+    $('copyText').value = text;
+    var dlg = $('copyDialog');
+    if (!dlg.open) dlg.showModal();
+    $('copyText').focus();
+    $('copyText').select();
+  }
+  function copyPlain(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, function () { fallbackCopy(text, okMsg); });
+    } else fallbackCopy(text, okMsg);
+  }
+
+  // ---------- Manifest for http(s) ----------
+  function makeIconDataUrl(size) {
+    try {
+      var c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      var ctx = c.getContext('2d');
+      if (!ctx) return null;
+      ctx.fillStyle = '#0b0b0b';
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = '#338ced';
+      var bw = Math.round(size * 26 / 180), gap = Math.round(size * 18 / 180), base = Math.round(size * 140 / 180);
+      var x0 = Math.round((size - (bw * 3 + gap * 2)) / 2);
+      var heights = [Math.round(size * 40 / 180), Math.round(size * 70 / 180), Math.round(size * 100 / 180)];
+      for (var i = 0; i < 3; i++) ctx.fillRect(x0 + i * (bw + gap), base - heights[i], bw, heights[i]);
+      return c.toDataURL('image/png');
+    } catch (e) { return null; }
+  }
+  function injectManifest() {
+    if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+    try {
+      var u = new URL(location.href);
+      var startUrl = u.origin + u.pathname + u.search;
+      var scopeUrl = startUrl.slice(0, startUrl.lastIndexOf('/') + 1);
+      var manifest = {
+        name: 'Claude usage', short_name: 'Claude usage', start_url: startUrl, scope: scopeUrl,
+        display: 'standalone', background_color: '#0b0b0b', theme_color: '#0b0b0b', icons: []
+      };
+      var i192 = makeIconDataUrl(192), i512 = makeIconDataUrl(512);
+      if (i192) manifest.icons.push({ src: i192, sizes: '192x192', type: 'image/png' });
+      if (i512) manifest.icons.push({ src: i512, sizes: '512x512', type: 'image/png' });
+      var link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+      document.head.appendChild(link);
+    } catch (e) { /* manifest is optional */ }
+  }
+
+  // ---------- Events ----------
+  function handleSessionAction(act, id) {
+    if (sampleMode) {
+      if (act === 'edit' && sampleRecords) {
+        for (var si = 0; si < sampleRecords.length; si++) {
+          if (sampleRecords[si].id === id) { openLogDialog({ record: sampleRecords[si] }); return; }
+        }
+      }
+      return;
+    }
+    var idx = -1;
+    for (var i = 0; i < state.records.length; i++) {
+      if (state.records[i].id === id) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    var rec = state.records[idx];
+    if (!rec || rec.source === 'sync') return;
+    if (act === 'edit') {
+      openLogDialog({ record: rec });
+    } else if (act === 'end') {
+      var old = cloneRec(rec);
+      var now = Date.now();
+      rec.end = now;
+      rec.active = false;
+      rec.source = 'manual';
+      saveState();
+      renderAll();
+      showToast('Session ended.', {
+        actionLabel: 'Undo', onAction: function () {
+          var j = -1;
+          for (var k = 0; k < state.records.length; k++) if (state.records[k].id === old.id) { j = k; break; }
+          if (j >= 0) state.records[j] = old; else state.records.push(old);
+          saveState(); renderAll();
+        }
+      });
+    } else if (act === 'delete') {
+      var removed = state.records.splice(idx, 1)[0];
+      saveState();
+      renderAll();
+      showToast('Session deleted.', {
+        actionLabel: 'Undo', onAction: function () {
+          if (state.records.some(function (r) { return r.id === removed.id; })) return;
+          state.records.splice(Math.min(idx, state.records.length), 0, removed);
+          saveState(); renderAll();
+        }
+      });
+    }
+  }
+
+  function setExportMenu(open) {
+    $('exportMenu').hidden = !open;
+    $('btnExport').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function bindEvents() {
+    $('btnLog').addEventListener('click', function () { openLogDialog(); });
+    $('btnLogBottom').addEventListener('click', function () { openLogDialog(); });
+    $('emptyLog').addEventListener('click', function () { openLogDialog(); });
+    $('emptyImport').addEventListener('click', function () { openLogDialog({ tab: 'paste' }); });
+    $('btnClearSample').addEventListener('click', function () {
+      state.sampleCleared = true;
+      sampleRecords = null;
+      sampleCaps = null;
+      saveState();
+      renderAll();
+      showToast('Sample data cleared.');
+    });
+    $('btnCompact').addEventListener('click', function () {
+      state.settings.compact = !state.settings.compact;
+      saveState();
+      renderAll();
+    });
+    $('btnLimits').addEventListener('click', openLimitsDialog);
+    $('btnSetLimit').addEventListener('click', openLimitsDialog);
+
+    $('btnExport').addEventListener('click', function (e) {
+      e.stopPropagation();
+      setExportMenu($('exportMenu').hidden);
+    });
+    $('exportMenu').addEventListener('click', function (e) { e.stopPropagation(); });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('.menu-wrap')) setExportMenu(false);
+    });
+    $('expCsv').addEventListener('click', function () { setExportMenu(false); exportCSV(); });
+    $('expJson').addEventListener('click', function () { setExportMenu(false); exportJSON(); });
+    $('expCopy').addEventListener('click', function () { setExportMenu(false); copyPlain(buildExportJSON(), 'JSON copied.'); });
+
+    $('copyClose').addEventListener('click', function () { $('copyDialog').close(); });
+    $('copyClose2').addEventListener('click', function () { $('copyDialog').close(); });
+
+    // Log dialog tabs and quick form
+    $('logClose').addEventListener('click', function () { $('logDialog').close(); });
+    $('qCancel').addEventListener('click', function () { $('logDialog').close(); });
+    $('pasteCancel').addEventListener('click', function () { $('logDialog').close(); });
+    $('tabQuick').addEventListener('click', function () { setLogTab('quick'); });
+    $('tabPaste').addEventListener('click', function () { setLogTab('paste'); });
+    $('logDialog').addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (document.activeElement !== $('tabQuick') && document.activeElement !== $('tabPaste')) return;
+      var next = $('tabQuick').getAttribute('aria-selected') === 'true' ? 'paste' : 'quick';
+      setLogTab(next);
+      (next === 'quick' ? $('tabQuick') : $('tabPaste')).focus();
+    });
+    $('qModel').addEventListener('change', updateModelOtherVisibility);
+    $('qRunning').addEventListener('change', updateRunningState);
+    $('panelQuick').addEventListener('submit', submitQuick);
+
+    // Paste form
+    $('pasteJson').addEventListener('input', updatePastePreview);
+    $('fileInput').addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      if (f) readFileToPaste(f);
+      this.value = '';
+    });
+    var drop = $('dropZone');
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('drag'); });
+    });
+    ['dragleave', 'dragend'].forEach(function (ev) {
+      drop.addEventListener(ev, function () { drop.classList.remove('drag'); });
+    });
+    drop.addEventListener('drop', function (e) {
+      e.preventDefault();
+      drop.classList.remove('drag');
+      var dt = e.dataTransfer;
+      if (!dt) return;
+      if (dt.files && dt.files[0]) readFileToPaste(dt.files[0]);
+      else {
+        var txt = dt.getData('text/plain');
+        if (txt) { $('pasteJson').value = txt; updatePastePreview(); }
+      }
+    });
+    $('pasteImport').addEventListener('click', function () {
+      if (!pasteParsed) return;
+      var parsed = pasteParsed;
+      $('logDialog').close();
+      $('pasteJson').value = '';
+      updatePastePreview();
+      applyImport(parsed);
+    });
+    var cmdButtons = document.querySelectorAll('.copy-cmd');
+    for (var ci = 0; ci < cmdButtons.length; ci++) {
+      cmdButtons[ci].addEventListener('click', function () {
+        var cmd = this.getAttribute('data-cmd') || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cmd).then(function () { showToast('Command copied.'); }, function () {
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            showToast(ok ? 'Command copied.' : 'Copy failed. Select the command text and copy it.');
+          });
+        } else {
+          var ok2 = false;
+          try {
+            var rng = document.createRange();
+            rng.selectNodeContents(this.previousElementSibling);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(rng);
+            ok2 = document.execCommand('copy');
+          } catch (e) { ok2 = false; }
+          showToast(ok2 ? 'Command copied.' : 'Copy failed. Select the command text and copy it.');
+        }
+      });
+    }
+
+    // Connect dialog
+    $('btnConnect').addEventListener('click', function () { openConnectDialog(); });
+    $('connectClose').addEventListener('click', function () { $('connectDialog').close(); });
+    $('connectForm').addEventListener('submit', function (e) { e.preventDefault(); connectFromInput(); });
+    $('copyConnectorCmd').addEventListener('click', function () { copyPlain('python3 connector/sync.py install', 'Command copied.'); });
+    $('connectSyncNow').addEventListener('click', function () { syncStatus = 'idle'; syncError = ''; updateConnectUi(); syncNow({}); });
+    $('connectPhone').addEventListener('click', copyPhoneLink);
+    $('connectDisconnect').addEventListener('click', disconnectConnect);
+
+    // Limits dialog
+    $('limitsClose').addEventListener('click', function () { $('limitsDialog').close(); });
+    $('limitsCancel').addEventListener('click', function () { $('limitsDialog').close(); });
+    $('limitsForm').addEventListener('submit', submitLimits);
+
+    // Sessions table actions
+    $('sessionsBody').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('button[data-act]') : null;
+      if (!btn || btn.disabled) return;
+      handleSessionAction(btn.dataset.act, btn.dataset.id);
+    });
+    $('btnShowAll').addEventListener('click', function () {
+      showAllSessions = !showAllSessions;
+      renderAll();
+    });
+
+    // Chart/table toggles
+    $('toggleDaysTable').addEventListener('click', function () { viewState.days = viewState.days === 'table' ? 'chart' : 'table'; renderAll(); });
+    $('toggleDonutTable').addEventListener('click', function () { viewState.donut = viewState.donut === 'table' ? 'chart' : 'table'; renderAll(); });
+    $('toggleScatterTable').addEventListener('click', function () { viewState.scatter = viewState.scatter === 'table' ? 'chart' : 'table'; renderAll(); });
+
+    // Toast action
+    $('toastAction').addEventListener('click', function () {
+      var fn = pendingUndo;
+      hideToast();
+      if (fn) fn();
+    });
+
+    // Tooltip dismissal
+    document.addEventListener('pointerdown', function (e) {
+      var tip = $('tooltip');
+      if (tip.hidden) return;
+      if (e.target.closest && e.target.closest('.tt-trigger')) return;
+      hideTip();
+    });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.tt-trigger')) return;
+      hideTip();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        hideTip();
+        setExportMenu(false);
+      }
+    });
+    window.addEventListener('scroll', hideTip, true);
+    window.addEventListener('resize', hideTip);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) {
+        renderAll();
+        if (connectCfg && (Date.now() - (connectCfg.lastSyncAt || 0) > 2 * 60000)) syncNow({ silent: true });
+      }
+    });
+  }
+
+  // ---------- Live countdown ----------
+  function tick() {
+    var now = Date.now();
+    if (connectCfg) {
+      if ($('connectDialog').open) updateConnectUi();
+      else updateConnectButton();
+    }
+    if (!lastMetrics) return;
+    var w = lastMetrics.window;
+    var cd = $('countdownText');
+    if (w.state === 'open' && w.end != null) {
+      var rem = w.end - now;
+      if (rem <= 0) { renderAll(); return; }
+      cd.textContent = fmtHMS(rem);
+      cd.classList.remove('is-text');
+    } else {
+      cd.textContent = 'Starts with your next session';
+      cd.classList.add('is-text');
+    }
+    if (now - lastRender >= 60000) renderAll();
+  }
+
+  function init() {
+    injectManifest();
+    bindEvents();
+    renderAll();
+    updateConnectUi();
+    handleConnectHash();
+    if (connectCfg) syncNow({ silent: true });
+    setInterval(tick, 1000);
+    setInterval(function () { if (connectCfg && !document.hidden) syncNow({ silent: true }); }, 5 * 60000);
+    if (typeof ResizeObserver !== 'undefined') {
+      var ro = new ResizeObserver(function () { redrawCharts(); });
+      ['daysChart', 'donutChart', 'scatterChart'].forEach(function (id) {
+        var node = $(id);
+        if (node) ro.observe(node);
+      });
+    }
+  }
+
+  // ---------- Public test surface ----------
+  window.TokenDash = {
+    parseImport: parseImport,
+    mergeRecords: mergeRecords,
+    computeMetrics: computeMetrics,
+    buildTips: buildTips,
+    costOf: costOf,
+    toCSV: toCSV,
+    exportState: exportState,
+    priceFor: priceFor,
+    displayModel: displayModel,
+    familyOf: familyOf,
+    parseTokenCount: parseTokenCount,
+    fmtCompact: fmtCompact,
+    fmtInt: fmtInt,
+    fmtUsd: fmtUsd,
+    fmtHMS: fmtHMS,
+    localDayKey: localDayKey,
+    parseDayKey: parseDayKey,
+    makeSampleRecords: makeSampleRecords,
+    sampleCapsFor: sampleCapsFor,
+    previewSummary: previewSummary,
+    isSessionActive: isSessionActive,
+    quotaStatus: quotaStatus
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
